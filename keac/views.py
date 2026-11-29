@@ -21,6 +21,10 @@ def team(request):
     return render(request, "team.html")
 
 
+def services(request):
+    return render(request, "services.html")
+
+
 def projects(request):
     published = Project.objects.filter(published=True).order_by("-pk")
     groups = [

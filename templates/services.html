@@ -1,0 +1,23 @@
+{% extends 'company_page.html' %}
+{% block title %}خدمات{% endblock %}
+{% block heading %}خدمات تخصصی کیوان{% endblock %}
+{% block content %}
+<p>تیم کیوان در طراحی، اجرا و پشتیبانی زیرساخت و راهکارهای سازمانی همراه شماست.</p>
+<div class="page-grid">
+  <article class="page-card">
+    <h2>شبکه و امنیت اطلاعات</h2>
+    <p>طراحی و پیاده‌سازی شبکه، ارزیابی و ایمن‌سازی زیرساخت، پایش و پشتیبانی شبکه‌های سازمانی.</p>
+    <a class="text-link" href="{% url 'contact' %}">مشاوره شبکه و امنیت</a>
+  </article>
+  <article class="page-card">
+    <h2>نرم‌افزار و داشبورد مدیریتی</h2>
+    <p>طراحی سامانه‌های اختصاصی، یکپارچه‌سازی منابع داده و ساخت داشبورد برای پایش شاخص‌های عملکرد.</p>
+    <a class="text-link" href="{% url 'contact' %}">درخواست طراحی نرم‌افزار</a>
+  </article>
+  <article class="page-card">
+    <h2>هوش مصنوعی سازمانی</h2>
+    <p>ارزیابی نیاز سازمان، طراحی نقشه راه و پیاده‌سازی دستیار هوشمند یا خودکارسازی فرایندهای منتخب.</p>
+    <a class="text-link" href="{% url 'contact' %}">مشاوره هوش مصنوعی</a>
+  </article>
+</div>
+{% endblock %}
