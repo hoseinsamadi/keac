@@ -1,0 +1,24 @@
+.page-banner { background: var(--surface); padding: 46px 0; }
+.page-banner h1 { font-size: clamp(28px, 4vw, 48px); margin: 0; }
+.page-content { padding-block: 48px 72px; min-height: 50vh; }
+.page-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.page-card { border: 1px solid #dce8ef; border-radius: 16px; padding: 24px; align-self: start; overflow: hidden; overflow-wrap: anywhere; }
+.page-card h2 { font-size: 20px; }
+.person { padding: 0; max-width: 390px; }
+.person img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 25%; }
+.person > div { padding: 20px; }
+.person h2, .person p { margin-bottom: 0; }
+.project-group + .project-group { margin-top: 36px; }
+.contact-grid { grid-template-columns: 1fr 1.5fr; }
+.page-card dt { font-weight: 700; }
+.page-card dd { margin: 0 0 14px; }
+.contact-form label { display: block; margin-bottom: 5px; }
+.contact-form input, .contact-form textarea { display: block; width: 100%; border: 1px solid #abc1ce; border-radius: 8px; padding: 10px; font: inherit; }
+.contact-form textarea { min-height: 120px; resize: vertical; }
+.contact-form button { border: 0; cursor: pointer; }
+.errorlist { color: #9d2424; }
+.form-success { background: #e6f6ec; padding: 10px; border-radius: 8px; }
+@media (max-width: 700px) {
+  .page-grid, .contact-grid { grid-template-columns: 1fr; }
+  .person { width: 100%; }
+}

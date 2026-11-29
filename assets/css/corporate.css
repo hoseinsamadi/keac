@@ -1,0 +1,82 @@
+:root {
+  --blue: #176887;
+  --deep-blue: #16364d;
+  --accent: #ffad50;
+  --surface: #f1f7fb;
+}
+
+body { background: white; color: var(--deep-blue); }
+.site-header { position: relative; height: auto; background: white; box-shadow: 0 3px 16px #16364d12; }
+.announcement {
+  padding: 12px 18px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(110deg, #174363, #197f9d);
+  border-bottom: 3px solid var(--accent);
+}
+.nav-wrap { min-height: 72px; }
+.brand-name strong { color: var(--blue); font-size: 22px; }
+.brand-name small { color: #456177; font-size: 11px; }
+.brand-mark i { border-color: var(--blue); }
+.brand-mark i:nth-child(2), .brand-mark i:nth-child(3) { background: #daf1f6; }
+.navigation-row { border-top: 1px solid #e9eff4; }
+.main-nav { min-height: 54px; color: var(--deep-blue); font-size: 13px; }
+.main-nav .nav-cta { margin-inline-start: auto; background: var(--accent); color: #332007; border: 0; border-radius: 8px; }
+.main-nav > a:not(.nav-cta):hover { color: var(--blue); }
+
+.hero {
+  min-height: 0;
+  padding: 64px 0;
+  background: radial-gradient(ellipse at 95% 0%, #d6edf8, transparent 40%), var(--surface);
+}
+.hero-layout { grid-template-columns: 1.18fr 1fr; gap: 60px; min-height: 0; }
+.hero-copy { padding: 0; }
+.hero h1 { font-size: clamp(29px, 4vw, 53px); letter-spacing: -1px; margin: 0 0 10px; }
+.hero h2 { font-size: clamp(17px, 2vw, 26px); color: var(--blue); margin-bottom: 15px; }
+.hero-copy > p { color: #456177; max-width: 600px; font-size: 14px; }
+.button-primary, .button-primary:hover { background: var(--accent); color: #332007; border-radius: 8px; }
+.text-link, .about-copy .text-link { color: var(--blue); }
+.company-images img { display: block; width: 100%; height: auto; border-radius: 20px; }
+
+.section { padding: 76px 0; }
+.services, .about { background: white; }
+.portfolio, .approach { background: var(--surface); color: var(--deep-blue); }
+.section-heading { display: block; text-align: center; }
+.section-heading .section-kicker { display: none; }
+.section-heading > p { max-width: 610px; margin: 10px auto 0; }
+.service-card, .service-featured {
+  min-height: 0;
+  border: 1px solid #dce8ef;
+  padding: 26px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--deep-blue);
+  box-shadow: 0 10px 28px #16364d0a;
+}
+.service-meta { display: none; }
+.service-card .service-icon { margin-top: 0; background: #e4f4fb; color: var(--blue); }
+.service-card > p, .service-card ul, .about-copy > p, .approach-copy > p, .steps p { font-size: 13px; color: #456177; }
+.service-card .card-link { color: var(--blue); border-color: #dce8ef; font-size: 12px; }
+.service-card li::before { color: var(--blue); }
+.approach h2 em, .section-kicker, .step-symbol { color: var(--blue); }
+.steps, .steps article { border-color: #ccdde9; }
+.steps h3 { color: var(--deep-blue); }
+.button-outline { color: var(--blue); border-color: var(--blue); }
+.work-art, .about-mark { border-radius: 14px; }
+.about-mark, .contact-section, .site-footer { background: var(--deep-blue); }
+.footer-main .brand-name strong, .footer-main .brand-name small { color: white; }
+.footer-main .brand-mark i { border-color: #a4dcf3; }
+
+@media (max-width: 700px) {
+  .nav-wrap { min-height: 63px; }
+  .menu-toggle { border-color: #dce8ef; }
+  .menu-toggle span { background: var(--blue); }
+  .main-nav { top: 104px; background: white; border-color: #dce8ef; box-shadow: 0 10px 22px #16364d22; }
+  .main-nav .nav-cta { margin-inline-start: 0; }
+  .hero { padding: 36px 0 50px; }
+  .hero-layout { gap: 40px; }
+
+  .section { padding: 54px 0; }
+}
+
+.company-logo { display: block; width: 46px; height: 46px; object-fit: contain; padding: 3px; border-radius: 8px; background: white; }

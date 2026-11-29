@@ -1,0 +1,16 @@
+{% extends 'company_page.html' %}
+{% load static %}
+{% block title %}اعضای شرکت{% endblock %}
+{% block heading %}اعضای شرکت{% endblock %}
+{% block content %}
+<div class="page-grid">
+  <article class="page-card person">
+    <img src="{% static 'images/keac-ceo.jpg' %}" alt="بردیا مهرابی کلیشمی">
+    <div><h2>بردیا مهرابی کلیشمی</h2><p>مدیرعامل</p></div>
+  </article>
+  <article class="page-card person">
+    <img src="{% static 'images/keac-chair.png' %}" alt="پرترهٔ ویرایش‌شدهٔ رسول مهرابی کلیشمی">
+    <div><h2>رسول مهرابی کلیشمی</h2><p>رئیس هیئت‌مدیره</p></div>
+  </article>
+</div>
+{% endblock %}

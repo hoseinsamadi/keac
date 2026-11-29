@@ -1,0 +1,17 @@
+{% extends 'company_page.html' %}
+{% block title %}پروژه‌ها{% endblock %}
+{% block heading %}پروژه‌های شرکت{% endblock %}
+{% block content %}
+  {% for label, projects in groups %}
+    <section class="project-group">
+      <h2>{{ label }}</h2>
+      <div class="page-grid">
+        {% for project in projects %}
+          <article class="page-card"><h3>{{ project.title }}</h3>{{ project.description|linebreaks }}</article>
+        {% empty %}
+          <p>هنوز پروژه‌ای در این بخش منتشر نشده است.</p>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+{% endblock %}

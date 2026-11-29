@@ -1,0 +1,26 @@
+{% extends 'company_page.html' %}
+{% block title %}تماس با ما{% endblock %}
+{% block heading %}تماس با ما{% endblock %}
+{% block content %}
+<div class="page-grid contact-grid">
+  <aside class="page-card">
+    <h2>اطلاعات تماس شرکت</h2>
+    <dl>
+      <dt>نشانی</dt><dd>{{ address }}
+        {% if address_from_directory %}<br><a class="text-link" href="https://irangaah.ir/co/keyvan-ertebatat-asr-kaspin">منبع نشانی ثبتی</a>{% endif %}
+      </dd>
+      <dt>ایمیل</dt><dd>{% if email %}<a href="mailto:{{ email }}" dir="ltr">{{ email }}</a>{% else %}اعلام نشده{% endif %}</dd>
+      <dt>شماره تماس</dt><dd>{% if phone %}<a href="tel:{{ phone }}" dir="ltr">{{ phone }}</a>{% else %}اعلام نشده{% endif %}</dd>
+    </dl>
+  </aside>
+  <section class="page-card">
+    <h2>ارسال پیام</h2>
+    {% for message in messages %}<p role="status" class="form-success">{{ message }}</p>{% endfor %}
+    <form method="post" class="contact-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="button button-primary" type="submit">ثبت پیام</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

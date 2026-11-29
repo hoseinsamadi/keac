@@ -1,519 +1,69 @@
 {% load static %}
-<!DOCTYPE html>
-<html dir="rtl">
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>شرکت هلدینگ KEAC</title>
-	<link rel="icon" href="{% static 'images/favicon.png' %}">
-
-	<!-- font -->
-	<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
-	<!-- end font -->
-
-	<link rel="stylesheet" href="{% static 'css/bootstrap.css' %}"> p
-	<link rel="stylesheet" href="{% static 'css/bootstrap.rtl.css' %}">
-	<link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
-	<!-- <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}"> -->
-	<link rel="stylesheet" href="{% static 'css/magnific-popup-rtl.css' %}">
-	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176887">
+  <meta name="description" content="کیوان ارتباطات عصر کاسپین؛ راهکارهای شبکه و امنیت، طراحی نرم‌افزار و داشبوردهای مدیریتی، و هوش مصنوعی سازمانی.">
+  <title>کیوان ارتباطات عصر کاسپین | زیرساخت امن، تصمیم هوشمند</title>
+  <link rel="icon" href="{% static 'images/keac-logo.jpg' %}">
+  <link rel="stylesheet" href="{% static 'css/keac.css' %}">
+  <link rel="stylesheet" href="{% static 'css/corporate.css' %}">
 </head>
-
 <body>
+  {% include 'site_nav.html' %}
 
-	<!-- loader -->
-	<div class="fakeLoader"></div>
-	<!-- end loader -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <h1>کیوان ارتباطات عصر کاسپین</h1>
+          <h2>خدمات شبکه، امنیت و نرم‌افزار سازمانی</h2>
+          <p>از طراحی و ایمن‌سازی شبکه تا ساخت سامانه‌های اختصاصی، داشبوردهای مدیریتی و استقرار هوش مصنوعی، تیم کیوان در طراحی، اجرا و پشتیبانی راهکار کنار سازمان شماست.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#services">مشاهده خدمات <span>←</span></a>
+            <a class="text-link" href="#about">درباره شرکت</a>
+          </div>
+        </div>
+        <div class="company-images" aria-label="تصاویر مفهومی حوزه‌های کاری">
+          <img src="{% static 'images/keac-corporate.png' %}" alt="تصویر مفهومی مرکز داده، همکاری فنی و توسعه نرم‌افزار" width="1448" height="1086">
+        </div>
+      </div>
+    </section>
 
-	<!-- navbar -->
-	<nav class="navbar navbar-expand-md navbar-light fixed-top">
-		<div class="container">
-			<!-- <a href="index-2.html" class="navbar-brand"><img src="{% static 'images/logo" alt=""></a> -->
-			<a href="index-2.html" class="navbar-brand"><h4>Keac</h4></a>
-			<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-				<i class="icon ion-ios-menu"></i>
-			</button>
-			<div class="collapse navbar-collapse" id="navbarSupportedContent">
-				<ul class="navbar-nav mr-auto">
-					<li class="nav-item">
-						<a class="nav-link" href="#home">خانه</a>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link" href="#about">درباره ما</a>
-					</li>
-					<!-- <li class="nav-item">
-						<a class="nav-link" href="#portfolio">سوابق</a>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link" href="#services">خدمات</a>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link" href="#news">اخبار</a>
-					</li> -->
-					<li class="nav-item">
-						<a class="nav-link" href="#contact">تماس با ما</a>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</nav>
-	<!-- end navbar -->
+    <section class="section services" id="services">
+      <div class="container"><div class="section-heading"><div><span class="section-kicker">آنچه انجام می‌دهیم </span><h2>خدمات تخصصی کیوان</h2></div><p>راهکارهای ما از نیاز واقعی سازمان آغاز می‌شوند؛ با نگاه یکپارچه به زیرساخت، داده و افرادی که هر روز با آن کار می‌کنند.</p></div>
+        <div class="service-grid">
+          <article class="service-card service-featured"><div class="service-meta"><span>01 — زیرساخت و امنیت</span><span class="service-arrow">↙</span></div><div class="service-icon icon-network"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="5"/><circle cx="9" cy="10" r="3"/><circle cx="39" cy="10" r="3"/><circle cx="9" cy="38" r="3"/><circle cx="39" cy="38" r="3"/><path d="m20 20-9-8m17 8 9-8M20 28l-9 8m17-8 9 8"/></svg></div><h3>شبکه‌ای مطمئن.<br>امنیتی آماده.</h3><p>طراحی و پیاده‌سازی شبکه‌های سازمانی، ایمن‌سازی زیرساخت و پایش مداوم برای تداوم و آرامش کسب‌وکار شما.</p><ul><li>طراحی و پیاده‌سازی شبکه</li><li>ارزیابی و ارتقای امنیت</li><li>پایش و پشتیبانی زیرساخت</li></ul><a href="{% url 'contact' %}" class="card-link">بررسی نیاز زیرساخت <span>←</span></a></article>
+          <article class="service-card"><div class="service-meta"><span>02 — نرم‌افزار سازمانی</span><span class="service-arrow">↙</span></div><div class="service-icon icon-software"><svg viewBox="0 0 48 48" fill="none"><rect x="5" y="7" width="38" height="34" rx="5"/><path d="M5 16h38M13 12h.1M18 12h.1m-4 11 5 4-5 4m11 0h8"/></svg></div><h3>نرم‌افزاری که<br>با شما رشد می‌کند.</h3><p>طراحی سامانه‌ها و داشبوردهای مدیریتی متناسب با فرایندهای شما؛ از شناخت مسئله تا استقرار و توسعه.</p><ul><li>سامانه‌های اختصاصی</li><li>داشبوردهای مدیریتی و BI</li><li>یکپارچه‌سازی داده و سرویس‌ها</li></ul><a href="{% url 'contact' %}" class="card-link">طراحی راهکار اختصاصی <span>←</span></a></article>
+          <article class="service-card"><div class="service-meta"><span>03 — هوش مصنوعی سازمانی</span><span class="service-arrow">↙</span></div><div class="service-icon icon-ai"><svg viewBox="0 0 48 48" fill="none"><path d="M24 5v7m0 24v7M5 24h7m24 0h7M10.6 10.6l5 5m16.8 16.8 5 5m0-26.8-5 5m-16.8 16.8-5 5"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4"/></svg></div><h3>هوش مصنوعی،<br>با شناخت سازمان.</h3><p>استفاده کاربردی و مسئولانه از AI برای ساده‌سازی کارها، دسترسی به دانش سازمانی و پشتیبانی از تصمیم‌گیری.</p><ul><li>دستیارهای هوشمند سازمانی</li><li>اتوماسیون فرایندها</li><li>طراحی نقشه راه AI</li></ul><a href="{% url 'contact' %}" class="card-link">شروع مسیر هوشمندسازی <span>←</span></a></article>
+        </div>
+      </div>
+    </section>
 
-	<!-- home intro -->
-	<div id="home" class="home-intro">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-6 col-sm-12 col-xs-12">
-					<div class="content">
-						<h2><span class="color-highlight"> پل ارتباطی شما</span>  </h2>
-						<h2><span class="color-highlight"> با دنیای فناوری </span></h2>
-						<p>ما اینجا هستیم </p>
-						 <ul>
-							<li><a href="#contact" class="button">شروع کنید</a></li>
-							<!-- <li><a href="#" class="button button-secondary">تست رایگان</a></li> -->
-						</ul> 
-					</div>
-				</div>
-				<div class="col-md-6 col-sm-12 col-xs-12">
-					<div class="content-image">
-						<img src="{% static 'images/header-img.png' %}" alt="">
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- end home intro -->
+    <section class="approach section" id="approach"><div class="container approach-layout"><div class="approach-copy"><span class="section-kicker">همکاری با ما </span><h2>از شناخت دقیق،<br>تا نتیجه‌ای <em>قابل اتکا.</em></h2><p>راهکار خوب از شنیدن و فهمیدن آغاز می‌شود. تیم ما کنار شماست تا فناوری را متناسب با اولویت‌ها، محدودیت‌ها و مسیر رشد سازمان پیاده کند.</p><a href="{% url 'contact' %}" class="button button-outline">درباره پروژه‌تان صحبت کنیم <span>←</span></a></div><div class="steps"><article><span class="step-no">01</span><div><h3>شناخت و ارزیابی</h3><p>گفت‌وگو با تیم شما و بررسی زیرساخت، چالش‌ها و اهداف.</p></div><span class="step-symbol">◎</span></article><article><span class="step-no">02</span><div><h3>طراحی راهکار</h3><p>تدوین مسیر اجرایی روشن و انتخاب فناوری متناسب با نیاز.</p></div><span class="step-symbol">⌘</span></article><article><span class="step-no">03</span><div><h3>اجرا و همراهی</h3><p>پیاده‌سازی، انتقال دانش و پشتیبانی برای نتیجه‌ای ماندگار.</p></div><span class="step-symbol">↗</span></article></div></div></section>
 
-	<!-- about us -->
-	<div id="about" class="about">
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-12 col-md-6 col-xs-12">
-					<div class="content-image">
-						<img src="{% static 'images/about-img.png' %}" alt="">
-					</div>
-				</div>
-				<div class="col-sm-12 col-md-6 col-xs-12">
-					<div class="content">
-						<h3>چرا KEAC ؟</h3>
-						<p>شرکت KEAC، پیشگام در ارائه راهکارهای نوین در زمینه هوش تجاری، هوش مصنوعی، انیمیشن‌سازی و طراحی UI/UX، به شما کمک می‌کند تا به دنیای جدیدی از امکانات و نوآوری‌ها وارد شوید. ما با بهره‌گیری از تکنولوژی‌های روز و تیمی متخصص، به کسب‌وکارها این امکان را می‌دهیم که تصمیمات هوشمندانه‌تری بگیرند و تجربه کاربری بی‌نظیری را برای مشتریان خود فراهم کنند.</p>
-						<p>از تحلیل داده‌ها و پیش‌بینی روندها با استفاده از هوش تجاری، تا خلق انیمیشن‌های جذاب و طراحی‌های کاربرپسند، KEAC همواره در کنار شماست تا به اهداف تجاری‌تان دست یابید و تجربه‌ای منحصر به فرد را برای کاربران خود خلق کنید.</p>
-						<h4>کارهای ما</h4>
-						<br>
-						<ul>
-							<li><span class="circle-list"></span>هوش تجاری</li>
-							<li><span class="circle-list"></span>پسیو و اکتیو شبکه</li>
-							<li><span class="circle-list"></span>طراحی سایت و سئو</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- end about us -->
+    <section class="section portfolio" id="portfolio"><div class="container"><div class="section-heading"><div><span class="section-kicker">قلمرو تخصص ما </span><h2>حوزه‌های کاری کیوان</h2></div><p>هر سازمان داستان متفاوتی دارد. این حوزه‌ها نمایی از مسائلی هستند که می‌توانیم در کنار تیم شما برایشان راهکار بسازیم.</p></div><div class="work-grid">
+      <article class="work-card work-wide"><div class="work-art art-infra"><div class="art-orbit"></div><div class="rack"><i></i><i></i><i></i><i></i></div><div class="art-caption"><span>زیرساخت و امنیت</span><b>شبکه‌ای پایدار، سازمانی آماده</b></div></div><div class="work-info"><span>طراحی · استقرار · پایش</span><span>01</span></div></article>
+      <article class="work-card"><div class="work-art art-dashboard"><div class="dashboard-ui"><div></div><div></div><div></div><div class="chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="art-caption"><span>داده و نرم‌افزار</span><b>تصویر روشن برای تصمیم بهتر</b></div></div><div class="work-info"><span>داشبورد · سامانه · یکپارچه‌سازی</span><span>02</span></div></article>
+      <article class="work-card"><div class="work-art art-ai"><div class="ai-orb"><span>✳</span></div><div class="ai-lines"></div><div class="art-caption"><span>هوش مصنوعی سازمانی</span><b>دانش سازمان، در دسترس شما</b></div></div><div class="work-info"><span>دستیار هوشمند · اتوماسیون</span><span>03</span></div></article>
+    </div><p class="portfolio-note">این بخش حوزه‌های قابل ارائه شرکت را نمایش می‌دهد. نمونه‌کارها و سوابق اجرایی پس از دریافت اطلاعات پروژه‌ها به صفحه افزوده می‌شوند.</p></div></section>
 
-	<!-- process work -->
-	<div id="process-work" class="process-work section">
-		<div class="container">
-			<div class="section-title">
-				<h5 class="title-top">پـروسـه</h5>
-				<h3> پروسه کاری ما</h3>
-			</div>
-			<div class="row">
-				<div class="col-md-4 col-sm-6 col-xs-12">
-					<div class="content">
-						<i class="icon ion-ios-chatboxes"></i>
-						<h5>هوش تجاری</h5>
-						<p>هوش تجاری (Business Intelligence) به مجموعه‌ای از فناوری‌ها، ابزارها و فرآیندها اطلاق می‌شود که به سازمان‌ها کمک می‌کند تا داده‌های خود را جمع‌آوری، تحلیل و به اطلاعات قابل استفاده تبدیل کنند. این اطلاعات به مدیران و تصمیم‌گیرندگان امکان می‌دهد تا تصمیمات بهتری بر اساس داده‌های واقعی و تحلیل‌های دقیق اتخاذ کنند. </p>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-6 col-xs-12 align-self-end">
-					<div class="content">
-						<i class="icon ion-ios-cash"></i>
-						<h5>شبکه</h5>
-						<p>شبکه‌های پسیو به تجهیزات و اجزایی اشاره دارند که بدون نیاز به منبع تغذیه خارجی کار می‌کنند و تنها وظیفه انتقال سیگنال‌ها را بر عهده دارند.شبکه‌های اکتیو به تجهیزاتی اشاره دارند که نیاز به منبع تغذیه دارند و می‌توانند سیگنال‌ها را پردازش، تقویت و مدیریت کنند.</p>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-6 col-xs-12">
-					<div class="content">
-						<i class="icon ion-ios-search"></i>
-						<h5>طراحی سایت</h5>
-						<p>طراحی سایت فرآیند ایجاد یک وب‌سایت است که شامل تحلیل نیازها، طراحی ساختار و محتوای سایت، طراحی بصری و تجربه کاربری، توسعه فنی با استفاده از زبان‌های برنامه‌نویسی و سیستم‌های مدیریت محتوا، بهینه‌سازی برای موتورهای جستجو و سرعت بارگذاری، آزمایش عملکرد و رفع اشکالات قبل از راه‌اندازی، و در نهایت نگهداری و به‌روزرسانی منظم محتوا می‌شود.</p>
-					</div>
-				</div>
-				<!-- <div class="col-md-3 col-sm-6 col-xs-12 align-self-end">
-					<div class="content">
-						<i class="icon ion-ios-checkmark-circle"></i>
-						<h5>قرارداد</h5>
-						<p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است؟</p>
-					</div>
-				</div> -->
-			</div>
-		</div>
-	</div>
-	<!-- end process work -->
+    <section class="about section" id="about"><div class="container about-layout"><div class="about-mark"><span>KEAC</span><i></i><i></i><i></i><small>Technology with purpose</small></div><div class="about-copy"><span class="section-kicker">درباره کیوان ارتباطات عصر کاسپین</span><h2>معرفی شرکت</h2><p>کیوان ارتباطات عصر کاسپین با تکیه بر تیم تخصصی شبکه و امنیت و توان طراحی نرم‌افزار، داشبوردهای مدیریتی و راهکارهای هوش مصنوعی، به سازمان‌ها کمک می‌کند زیرساختی مطمئن‌تر و تصمیم‌هایی آگاهانه‌تر داشته باشند.</p><p>ما فناوری را به‌عنوان ابزار حل مسئله می‌بینیم؛ راهکار باید امن، کاربردی و هم‌راستا با اهداف واقعی سازمان باشد.</p><div class="company-facts"><span>شناسه ملی<strong>۱۴۰۰۹۱۷۶۱۸۰</strong></span><span>سال تأسیس<strong>۱۳۹۹</strong></span><span>مرکز شرکت<strong>قزوین</strong></span></div><a href="{% url 'team' %}" class="text-link">با تیم ما آشنا شوید <span>←</span></a></div></div></section>
 
-	<!-- portfolio -->
-	 <!-- تگ های نمونه کار ها  -->
-
-	<!-- <div id="portfolio" class="portfolio section-bottom-only">
-		<div class="container">
-			<div class="section-title">
-				<h5 class="title-top">کـار</h5>
-				<h3>نمونه کارهای ما</h3>
-			</div>
-			<div class="portfolio-filter-menu">
-				<ul>
-					<li data-filter="all" class="active">
-						<span>همه</span>
-					</li>
-					<li data-filter="1">
-						<span>طراحی وب</span>
-					</li>
-					<li data-filter="2">
-						<span>مارکتینگ</span>
-					</li>
-					<li data-filter="3">
-						<span>برندینگ</span>
-					</li>
-				</ul>
-			</div>
-			<div class="row no-gutters filter-container">
-				<div class="col-md-4 col-sm-6 col-xs-12 filtr-item" data-category="3">
-					<div class="content-image">
-						<a href="{% static 'images/portfolio1.jpg" class="portfolio-popup">
-							<img src="{% static 'images/portfolio1.jpg" alt="portfolio-image">
-							<div class="image-overlay"></div>
-							<div class="image-caption">
-								<h4>کاغذ دیواری</h4>
-								<span>برندینگ</span>
-							</div>
-						</a>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-6 col-xs-12 filtr-item" data-category="1">
-					<div class="content-image">
-						<a href="{% static 'images/portfolio2.jpg" class="portfolio-popup">
-							<img src="{% static 'images/portfolio2.jpg" alt="portfolio-image">
-							<div class="image-overlay"></div>
-							<div class="image-caption">
-								<h4>گل خاص</h4>
-								<span>برندینگ</span>
-							</div>
-						</a>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-6 col-xs-12 filtr-item" data-category="2">
-					<div class="content-image">
-						<a href="{% static 'images/portfolio3.jpg" class="portfolio-popup">
-							<img src="{% static 'images/portfolio3.jpg" alt="portfolio-image">
-							<div class="image-overlay"></div>
-							<div class="image-caption">
-								<h4>ساختمان عتیقه</h4>
-								<span>برندینگ</span>
-							</div>
-						</a>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-6 col-xs-12 filtr-item" data-category="3">
-					<div class="content-image">
-						<a href="{% static 'images/portfolio4.jpg" class="portfolio-popup">
-							<img src="{% static 'images/portfolio4.jpg" alt="portfolio-image">
-							<div class="image-overlay"></div>
-							<div class="image-caption">
-								<h4>تئو دیجیتال</h4>
-								<span>برندینگ</span>
-							</div>
-						</a>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-6 col-xs-12 filtr-item" data-category="2">
-					<div class="content-image">
-						<a href="{% static 'images/portfolio5.jpg" class="portfolio-popup">
-							<img src="{% static 'images/portfolio5.jpg" alt="portfolio-image">
-							<div class="image-overlay"></div>
-							<div class="image-caption">
-								<h4>رنگ دیواری</h4>
-								<span>برندینگ</span>
-							</div>
-						</a>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-6 col-xs-12 filtr-item" data-category="1">
-					<div class="content-image">
-						<a href="{% static 'images/portfolio6.jpg" class="portfolio-popup">
-							<img src="{% static 'images/portfolio6.jpg" alt="portfolio-image">
-							<div class="image-overlay"></div>
-							<div class="image-caption">
-								<h4>آبی لیلوپاپ</h4>
-								<span>برندینگ</span>
-							</div>
-						</a>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div> -->
-	<!-- end portfolio -->
-
-	<!-- services -->
-	 <!-- این سکشن در مورد خدمات ای که ارائه میشه -->
-	<!-- <div id="services" class="services section-bottom-only">
-		<div class="section-title">
-			<h5 class="title-top">خـدمـات</h5>
-			<h3>آنچه ارائه میکنیم</h3>
-		</div>
-		<div class="container">
-			<div class="row">
-				<div class="col-md-4 col-sm-12">
-					<div class="content">
-						<div class="serv-icon">
-							<i class="icon ion-logo-html5"></i>
-							<span class="clone-icon"><i class="icon ion-logo-html5"></i></span>
-						</div>
-						<h5>اچ تی ام ال 5</h5>
-						<p> آنچه ارائه میکنیم لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است</p>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-12">
-					<div class="content">
-						<div class="serv-icon">
-							<i class="icon ion-ios-phone-portrait"></i>
-							<span class="clone-icon"><i class="icon ion-ios-phone-portrait"></i></span>
-						</div>
-						<h5>اپ موبایل</h5>
-						<p> آنچه ارائه میکنیم لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است</p>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-12">
-					<div class="content">
-						<div class="serv-icon">
-							<i class="icon ion-ios-desktop"></i>
-							<span class="clone-icon"><i class="icon ion-ios-desktop"></i></span>
-						</div>
-						<h5>وب سایت</h5>
-						<p> آنچه ارائه میکنیم لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است</p>
-					</div>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-4 col-sm-12">
-					<div class="content">
-						<div class="serv-icon">
-							<i class="icon ion-ios-bulb"></i>
-							<span class="clone-icon"><i class="icon ion-ios-bulb"></i></span>
-						</div>
-						<h5>استراتژی برند</h5>
-						<p> آنچه ارائه میکنیم لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است</p>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-12">
-					<div class="content">
-						<div class="serv-icon">
-							<i class="icon ion-ios-paper"></i>
-							<span class="clone-icon"><i class="icon ion-ios-paper"></i></span>
-						</div>
-						<h5>برندینگ</h5>
-						<p> آنچه ارائه میکنیم لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است</p>
-					</div>
-				</div>
-				<div class="col-md-4 col-sm-12">
-					<div class="content">
-						<div class="serv-icon">
-							<i class="icon ion-logo-wordpress"></i>
-							<span class="clone-icon"><i class="icon ion-logo-wordpress"></i></span>
-						</div>
-						<h5> وردپرس </h5>
-						<p> آنچه ارائه میکنیم لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ است</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div> -->
-	<!-- end services -->
-
-	<!-- words -->
-	<div class="words-section section-bottom-only">
-		<div class="container">
-			<div class="content">
-				<div class="row">
-					<div class="col-md-8 col-sm-12 align-self-center">
-						<div class="words-wrap">
-							<h4>بیایید با هم روی پروژه شما </h4>
-							<h4>کار کنیم </h4>
-						</div>
-					</div>
-					<div class="col-md-4 col-sm-12 align-self-center">
-						<div class="button-wrap">
-							<button class="button">تماس با ما</button>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- end words -->
-
-	<!-- news -->
-	 <!-- اخبار -->
-	<!-- <div id="news" class="news section-bottom-only">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-6 col-sm-12">
-					<div class="section-title section-title-left">
-						<h5 class="title-top">اخبـار</h5>
-						<h3>آخرین پست ها </h3>
-						<div class="title-desc">
-							<p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و  در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع </p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-6 col-sm-12">
-					<div class="row">
-						<div class="col-md-6 col-sm-12">
-							<a href="#">
-								<div class="content">
-									<img src="{% static 'images/news1.jpg" alt="news-image">
-									<h4>کارگاه گرافیکی و تصویری ما</h4>
-									<p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم </p>
-								</div>
-							</a>
-						</div>
-						<div class="col-md-6 col-sm-12">
-							<a href="#">
-								<div class="content">
-									<img src="{% static 'images/news2.jpg" alt="news-image">
-									<h4>ده تصویر برتر از دیزاین </h4>
-									<p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم </p>
-								</div>
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div> -->
-	<!-- end news -->
-
-	<!-- contact -->
-	<div id="contact" class="contact section-bottom-only">
-		<div class="container">
-			<div class="section-title">
-				<h5 class="title-top">تمـاس با مـا</h5>
-				<h3> به ما بپیوندید </h3>
-			</div>
-			<div class="box-content">
-				<div class="row">
-					<div class="col-md-4 col-sm-12">
-						<div class="content">
-							<h5> آدرس </h5>
-							<p> قزوین خ نواب شمالی </p>
-							<h5>تلفن </h5>
-							<p>5835 925 902 98+ </p>
-							<h5>ایمیل</h5>
-							<p>info@Keac.info</p>
-						</div>
-					</div>
-					<div class="col-md-8 col-sm-12">
-						<div class="content-right">
-							<form action="http://astylers.com/cleo/contact-form.php" class="contact-form" id="contact-form" method="post">
-								<div class="row">
-									<div class="col">
-										<div id="first-name-field">
-											<input type="text" placeholder="نام" name="form-name">
-										</div>
-									</div>
-									<div class="col">
-										<div id="email-field">
-											<input type="email" placeholder="ایمیل" name="form-email">
-										</div>
-									</div>
-								</div>
-								<div class="row">
-									<div class="col">
-										<div id="subject-field">
-											<input type="text" placeholder="موضوع" name="form-subject">
-										</div>
-									</div>
-								</div>
-								<div class="row">
-									<div class="col">
-										<div id="message-field">
-											<textarea cols="30" rows="5" id="form-message" name="form-message" placeholder="پیام"></textarea>
-										</div>
-									</div>
-								</div>
-								<button class="button" type="submit" id="submit" name="submit">ارسال پیام</button>
-							</form>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- end contact -->
-
-	<!-- footer -->
-	<footer>
-		<div class="container">
-			<div class="row">
-				<div class="col-md-3 col-sm-6 col-xs-12">
-					<div class="content">
-						<div class="brand"><img src="{% static 'images/logo.png' %}" alt=""></div>
-						<p>شرکت کی ای آی سی نزدیک به 10 سال فعالیت در زمینه زیرساخت و شبکه و همچنین برای بهبود کسب و کارها با فعالیت هوش تجاری و همچنین در زمینه طراحی سایت</p>
-					</div>
-				</div>
-				<div class="col-md-3 col-sm-6 col-xs-12">
-					<div class="content">
-						<h5>درباره ما</h5>
-						<ul>
-							<li><a href="#"><i class="icon ion-ios-contact"></i>درباره ما</a></li>
-							<li><a href="#content"><i class="icon ion-ios-chatboxes"></i>تماس با ما</a></li>
-							<!-- <li><a href="#"><i class="icon ion-ios-list"></i> پرتفیلو </a></li> -->
-						</ul>
-					</div>
-				</div>
-				<div class="col-md-3 col-sm-6 col-xs-12">
-					<div class="content">
-						<h5>پشتیبانی</h5>
-						<ul>
-							<li><a href="#"><i class="icon ion-ios-headset"></i> info@keac.info</a></li>
-							<li><a href="#"><i class="icon ion-ios-call"></i>5835 925 902 98+ 
-							</a></li>
-							<!-- <li><a href="#"><i class="icon ion-ios-settings"></i> خدمات</a></li> -->
-						</ul>
-					</div>
-				</div>
-				<div class="col-md-3 col-sm-6 col-xs-12">
-					<div class="content">
-						<h5> دنبال کنید</h5>
-						<ul class="social">
-							<li><a href="#"><i class="icon ion-logo-facebook"></i> فیسبوک</a></li>
-							<li><a href="#"><i class="icon ion-logo-twitter"></i> توییتر</a></li>
-							<li><a href="#"><i class="icon ion-logo-instagram"></i> اینستاگرام</a></li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</footer>
-	<!-- end footer -->
-
-	<!-- footer bottom -->
-	<div class="footer-bottom">
-		<span>کپی رایت© تمامی حقوق محفوظ است </span>
-	</div>
-	<!-- end footer bottom -->
-
-	<!-- script -->
-	<script src="{% static 'js/jquery-3.5.1.min.js' %}"></script>
-	<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
-	<script src="{% static 'js/jquery.filterizr.min.js' %}"></script>
-	<script src="{% static 'js/imagesloaded.pkgd.min.js' %}"></script>
-	<!-- <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script> -->
-	<script src="{% static 'js/jquery.magnific-popup.farsi.min.js' %}"></script>
-	<script src="{% static 'js/contact-form.js' %}"></script>
-	<script src="{% static 'js/main.js' %}"></script>
-
+    <section class="contact-section">
+      <div class="container contact-inner">
+        <h2>برای شروع همکاری با کیوان</h2>
+        <a class="button button-primary" href="{% url 'contact' %}">تماس با ما</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand" href="#home"><img class="company-logo" src="{% static 'images/keac-logo.jpg' %}" alt="" width="46" height="46"><span class="brand-name"><strong>KEAC</strong><small>کیوان ارتباطات عصر کاسپین</small></span></a><p>زیرساخت امن، تصمیم هوشمند.</p><a href="#home" class="back-top">بازگشت به بالا ↑</a></div><div class="container footer-bottom"><span>© <span id="year">۱۴۰۵</span> کیوان ارتباطات عصر کاسپین</span><span>فناوری برای آینده‌ای مطمئن‌تر</span></div></footer>
+  <script src="{% static 'js/keac.js' %}"></script>
 </body>
 </html>
+
+
+
+

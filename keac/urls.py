@@ -1,7 +1,12 @@
-from django.contrib import admin
 from django.urls import path
-from keac.views import *
+
+from . import views
 
 urlpatterns = [
-    path('',http_index)
+    path("", views.http_index, name="home"),
+    path("team/", views.team, name="team"),
+    path("projects/", views.projects, name="projects"),
+    path("products/", views.products, name="products"),
+    path("contact/", views.contact, name="contact"),
 ]
+

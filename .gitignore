@@ -1,2 +1,7 @@
 .env
 env
+__pycache__/
+*.py[cod]
+db.sqlite3
+/static/
+/media/
