@@ -79,4 +79,4 @@ body { background: white; color: var(--deep-blue); }
   .section { padding: 54px 0; }
 }
 
-.company-logo { display: block; width: 46px; height: 46px; object-fit: contain; padding: 3px; border-radius: 8px; background: white; }
+.company-logo { display: block; width: 46px; height: 46px; object-fit: contain; padding: 3px; border-radius: 8px; }

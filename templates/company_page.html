@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="{% static 'css/keac.css' %}">
   <link rel="stylesheet" href="{% static 'css/corporate.css' %}">
   <link rel="stylesheet" href="{% static 'css/company_pages.css' %}">
-  <link rel="icon" href="{% static 'images/keac-logo.jpg' %}">
+  <link rel="icon" href="{% static 'images/keac-logo-transparent.png' %}">
 </head>
 <body>
   {% include 'site_nav.html' %}
@@ -16,7 +16,7 @@
     <div class="page-banner"><div class="container"><h1>{% block heading %}{% endblock %}</h1></div></div>
     <div class="container page-content">{% block content %}{% endblock %}</div>
   </main>
-  <footer class="site-footer"><div class="container footer-main"><a class="brand" href="{% url 'home' %}"><img class="company-logo" src="{% static 'images/keac-logo.jpg' %}" alt="" width="46" height="46"><span>کیوان ارتباطات عصر کاسپین</span></a><a href="{% url 'contact' %}">تماس با ما</a></div></footer>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand" href="{% url 'home' %}"><img class="company-logo" src="{% static 'images/keac-logo-transparent.png' %}" alt="" width="46" height="46"><span>کیوان ارتباطات عصر کاسپین</span></a><a href="{% url 'contact' %}">تماس با ما</a></div></footer>
   <script src="{% static 'js/keac.js' %}" defer></script>
 </body>
 </html>
