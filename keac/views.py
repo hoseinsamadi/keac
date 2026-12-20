@@ -2,12 +2,13 @@ import os
 import re
 
 from django import forms
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from .catalog import SERVICES
 from django.contrib import messages
 from django.shortcuts import redirect, render
+from django.urls import reverse
 
-from .models import ContactMessage, Product, Project
+from .models import CompanyDocument, ContactMessage, Product, Project
 
 
 class ContactForm(forms.ModelForm):
@@ -41,7 +42,8 @@ def http_index(request):
 
 
 def about(request):
-    return render(request, "about.html")
+    documents = CompanyDocument.objects.filter(published=True).order_by("sort_order", "-created_at")
+    return render(request, "about.html", {"company_documents": documents})
 
 
 def team(request):
@@ -104,3 +106,15 @@ def contact(request):
         "phone": os.getenv("KEAC_PHONE", ""),
     })
 
+
+
+def robots_txt(request):
+    body = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /contact/\nSitemap: " + request.build_absolute_uri("/sitemap.xml") + "\n"
+    return HttpResponse(body, content_type="text/plain; charset=utf-8")
+
+
+def sitemap_xml(request):
+    from django.utils.html import escape
+    names = ("home", "services", "projects", "products", "about", "team")
+    urls = "".join(f"<url><loc>{escape(request.build_absolute_uri(reverse(name)))}</loc></url>" for name in names)
+    return HttpResponse('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>", content_type="application/xml; charset=utf-8")

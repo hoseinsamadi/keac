@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import ContactMessage, Product, Project
+from .models import CompanyDocument, ContactMessage, Product, Project
 
 
 @admin.register(Project)
@@ -24,3 +24,12 @@ class ContactMessageAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):
         return False
 
+
+
+@admin.register(CompanyDocument)
+class CompanyDocumentAdmin(admin.ModelAdmin):
+    list_display = ("title", "kind", "published", "sort_order", "created_at")
+    list_filter = ("kind", "published")
+    list_editable = ("published", "sort_order")
+    search_fields = ("title", "summary")
+    ordering = ("sort_order", "-created_at")

@@ -1,13 +1,16 @@
 {% load static %}
 <!doctype html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
   <meta name="theme-color" content="#04152b">
   <meta name="description" content="کیوان ارتباطات عصر کاسپین؛ راهکارهای شبکه و نظارت تصویری، طراحی نرم‌افزار و داشبوردهای مدیریتی، و هوش مصنوعی سازمانی.">
   <title>کیوان ارتباطات عصر کاسپین | از زیرساخت تا هوشمندسازی</title>
-  <link rel="icon" href="{% static 'images/keac-logo-transparent.png' %}">
+  <link rel="icon" href="{% static 'images/favicon.png' %}">
   <link rel="stylesheet" href="{% static 'css/home.css' %}">
   <link rel="preload" as="image" href="{% static 'images/keac-infrastructure.webp' %}">
   <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=4">
@@ -52,7 +55,7 @@
       <p>سابقه همکاری با شهرداری‌های قزوین، تاکستان و شال و پشتیبانی از زیرساخت‌های نظارت تصویری و کنترل ترافیک شهری، بخشی از تجربیات اجرایی مجموعه کیوان است.</p>
       <p>امروز، کیوان با ورود به حوزه هوش مصنوعی و توسعه محصولاتی همچون پلتفرم سیمرغ سلامت، مسیر تازه‌ای را در هوشمندسازی خدمات و توسعه محصولات فناورانه دنبال می‌کند.</p>
       <div class="company-facts"><span>شناسه ملی<strong>۱۴۰۰۹۱۷۶۱۸۰</strong></span><span>سال تأسیس<strong>۱۳۹۹</strong></span><span>مرکز شرکت<strong>قزوین</strong></span></div><a href="{% url 'about' %}" class="text-link">تاریخچه و تیم کیوان <span>←</span></a></div>
-      <img src="{% static 'images/keac-corporate.png' %}" alt="تصویر مفهومی از مرکز داده و تیم فنی" loading="lazy" width="1448" height="1086">
+      <img src="{% static 'images/keac-corporate.webp' %}" alt="تصویر مفهومی از مرکز داده و تیم فنی" loading="lazy" width="1448" height="1086">
     </section>
     <section class="process" id="process"><div class="container block">
       <div class="label">مراحل همکاری</div><h2>از بررسی نیاز تا پشتیبانی</h2>

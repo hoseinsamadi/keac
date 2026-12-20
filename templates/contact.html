@@ -1,12 +1,15 @@
 {% load static i18n %}
 <!doctype html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
   <title>تماس با ما و درخواست مشاوره | کیوان ارتباطات عصر کاسپین</title>
   <meta name="description" content="نشانی شرکت کیوان در قزوین و درخواست مشاوره برای شبکه، نظارت تصویری، هوش تجاری، هوش مصنوعی، نرم‌افزار و سیمرغ سلامت">
-  <link rel="icon" href="{% static 'images/keac-logo-transparent.png' %}">
+  <link rel="icon" href="{% static 'images/favicon.png' %}">
   <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=4">
   <link rel="stylesheet" href="{% static 'css/contact.css' %}">
 </head>

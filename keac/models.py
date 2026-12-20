@@ -40,3 +40,22 @@ class ContactMessage(models.Model):
     def __str__(self):
         return self.name
 
+
+
+class CompanyDocument(models.Model):
+    class Kind(models.TextChoices):
+        LICENSE = "license", "مجوز و گواهی"
+        RESUME = "resume", "رزومه شرکت"
+        PORTFOLIO = "portfolio", "سوابق و نمونه‌کار"
+        OTHER = "other", "سایر اسناد"
+
+    title = models.CharField("عنوان سند", max_length=160)
+    kind = models.CharField("نوع سند", max_length=16, choices=Kind.choices)
+    summary = models.TextField("توضیح", blank=True, max_length=1200)
+    file = models.FileField("فایل سند (PDF یا تصویر)", upload_to="company-documents/%Y/%m/")
+    published = models.BooleanField("نمایش در سایت", default=False)
+    sort_order = models.PositiveSmallIntegerField("ترتیب نمایش", default=0)
+    created_at = models.DateTimeField("زمان ثبت", auto_now_add=True)
+
+    def __str__(self):
+        return self.title

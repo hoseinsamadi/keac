@@ -67,3 +67,5 @@ html{scroll-padding-top:100px}
 @media(max-width:350px){.k-head small{display:none}}
 
 @media(min-width:901px){#k-menu details .service-links{width:285px;right:0;left:auto}}
+
+img{max-width:100%;height:auto}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}html{overflow-x:clip}body{overflow-x:clip}

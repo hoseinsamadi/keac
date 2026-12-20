@@ -1,12 +1,15 @@
 {% load static %}
 <!doctype html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
   <title>محصولات کیوان | پلتفرم سیمرغ سلامت</title>
   <meta name="description" content="با سیمرغ سلامت، محصول کیوان برای یکپارچه‌سازی سوابق سلامت و همراهی با کارشناس تغذیه و ورزش آشنا شوید.">
-  <link rel="icon" href="{% static 'images/keac-logo-transparent.png' %}">
+  <link rel="icon" href="{% static 'images/favicon.png' %}">
   <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=4">
   <link rel="stylesheet" href="{% static 'css/products.css' %}">
 </head>
