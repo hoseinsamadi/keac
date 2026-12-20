@@ -1,22 +1,34 @@
-{% load static %}
-<header class="site-header">
-  <div class="announcement">شبکه و امنیت، نرم‌افزار و هوش مصنوعی برای سازمان‌ها</div>
-  <div class="container nav-wrap">
-    <a class="brand" href="{% url 'home' %}">
-      <img class="company-logo" src="{% static 'images/keac-logo-transparent.png' %}" alt="" width="46" height="46">
-      <span class="brand-name"><strong>KEAC</strong><small>کیوان ارتباطات عصر کاسپین</small></span>
-    </a>
-    <button type="button" class="menu-toggle" aria-label="منوی اصلی" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
-  </div>
-  <div class="container navigation-row">
-    <nav id="main-nav" class="main-nav" aria-label="منوی اصلی">
-      <a href="{% url 'home' %}">خانه</a>
-      <a href="{% url 'services' %}">خدمات</a>
-      <a href="{% url 'team' %}">اعضای شرکت</a>
-      <a href="{% url 'projects' %}">پروژه‌ها</a>
-      <a href="{% url 'products' %}">محصولات</a>
-      <a class="nav-cta" href="{% url 'contact' %}">تماس با ما</a>
+{% with page=request.resolver_match.url_name %}
+<div id="page-top"></div>
+<header class="k-head">
+  <div class="k-wrap k-bar">
+    {% include 'brand.html' %}
+    <button class="k-toggle" type="button" aria-label="منوی اصلی" aria-expanded="false" aria-controls="k-menu"><i></i><i></i><i></i></button>
+    <nav id="k-menu" aria-label="منوی اصلی">
+      <a href="{% url 'home' %}" {% if page == 'home' %}aria-current="page"{% endif %}>خانه</a>
+      <details>
+        <summary>خدمات</summary>
+        <div class="service-links">
+          <a href="{% url 'services' %}" {% if page == 'services' %}aria-current="page"{% endif %}>همه خدمات</a>
+          {% for key, entry in catalog.items %}
+          <a href="{% url 'service_detail' key %}" {% if page == 'service_detail' and slug == key %}aria-current="page"{% endif %}>{{ entry.title }}</a>
+          {% endfor %}
+        </div>
+      </details>
+      <a href="{% url 'projects' %}" {% if page == 'projects' %}aria-current="page"{% endif %}>پروژه‌ها و مشتریان</a>
+      <a href="{% url 'products' %}" {% if page == 'products' %}aria-current="page"{% endif %}>محصولات</a>
+      <details>
+        <summary>درباره کیوان</summary>
+        <div>
+          <a href="{% url 'about' %}" {% if page == 'about' %}aria-current="page"{% endif %}>درباره ما</a>
+          <a href="{% url 'team' %}" {% if page == 'team' %}aria-current="page"{% endif %}>اعضای شرکت</a>
+          <a href="{% url 'home' %}#process">مراحل همکاری</a>
+        </div>
+      </details>
     </nav>
+    <a class="k-contact" href="{% url 'contact' %}" {% if page == 'contact' %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18l-2 4 6-2h8a5 5 0 0 0 5-5V8a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v5q0 3 3 5Z M7 9h10M7 13h6"/></svg>تماس با ما
+    </a>
   </div>
 </header>
-
+{% endwith %}

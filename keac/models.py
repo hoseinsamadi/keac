@@ -1,5 +1,7 @@
 from django.db import models
 
+from .catalog import SERVICES
+
 
 class Project(models.Model):
     class Status(models.TextChoices):
@@ -25,8 +27,12 @@ class Product(models.Model):
 
 
 class ContactMessage(models.Model):
+    TOPICS = [(key, item["title"]) for key, item in SERVICES.items()] + [
+        ("simorgh", "سیمرغ سلامت"), ("general", "مشاوره عمومی"),
+    ]
+    service = models.CharField("نوع خدمت", max_length=32, choices=TOPICS, default="general")
     name = models.CharField("نام و نام خانوادگی", max_length=120)
-    email = models.EmailField("ایمیل")
+    email = models.EmailField("ایمیل", blank=True)
     phone = models.CharField("شماره تماس", max_length=24, blank=True)
     message = models.TextField("متن پیام", max_length=3000)
     created_at = models.DateTimeField(auto_now_add=True)

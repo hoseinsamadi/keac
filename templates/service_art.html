@@ -1,0 +1,50 @@
+<svg class="art" viewBox="0 0 480 320" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 2h3M2 0v3" opacity=".35"/></pattern>
+    <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="currentColor" stop-opacity=".36"/><stop offset="1" stop-color="#031831"/></linearGradient>
+    <circle id="node" r="6" fill="#06253b"/>
+  </defs>
+  <rect width="480" height="320" fill="url(#grid)" stroke="none"/>
+  <g opacity=".3"><circle cx="240" cy="160" r="145" stroke-dasharray="3 9"/><circle cx="240" cy="160" r="120"/>
+  <path d="M12 160H468M240 4V316"/></g>
+  {% if slug == 'cctv' %}
+  <path d="M155 140 24 104v180l146-95" fill="url(#glass)" opacity=".48"/>
+  <path d="M276 168v49l54 19v-28h29v65h-29v-14l-78-24v-61" fill="#102e49"/>
+  <path d="M141 118 285 60l71 38-141 66z" fill="url(#glass)"/>
+  <path d="M215 164l141-66-12 57-138 66z" fill="#103550"/>
+  <ellipse cx="176" cy="169" rx="39" ry="57" transform="rotate(-27 176 169)" fill="#061c35"/>
+  <ellipse cx="174" cy="170" rx="25" ry="40" transform="rotate(-27 174 170)" fill="url(#glass)"/>
+  <ellipse cx="170" cy="170" rx="11" ry="18" transform="rotate(-27 170 170)" fill="currentColor"/>
+  <path d="M241 171l39-18m-41 27 39-18"/>
+  {% elif slug == 'bi' or slug == 'software' %}
+  <rect x="64" y="52" width="352" height="218" rx="16" fill="url(#glass)"/>
+  <path d="M64 88H416M87 71h1m11 0h1m11 0h1" stroke-width="4"/>
+  {% if slug == 'bi' %}
+  <path d="M94 235h189M94 196h189M94 157h189M94 118h189" opacity=".3"/>
+  <path d="M110 234v-35m34 35v-56m34 56v-42m34 42v-77m34 77v-102" stroke-width="16" opacity=".55"/>
+  <path d="M98 174l51-26 32 12 69-54" stroke="white" stroke-width="3"/>
+  <circle cx="347" cy="157" r="35" stroke-width="14" opacity=".25"/><circle cx="347" cy="157" r="35" stroke-dasharray="148 100" stroke-width="14"/>
+  <path d="M312 220h70m-70 13h46"/>
+  {% else %}
+  <path d="M165 142l-40 31 40 31m94-62 40 31-40 31m-30-85-34 109" stroke-width="8"/>
+  <path d="M330 120h55m-55 16h31m-31 16h43m-43 16h23m-23 16h54" opacity=".6"/>
+  {% endif %}
+  {% elif slug == 'ai' %}
+  <g transform="translate(240 160)">
+  <circle r="53" fill="url(#glass)"/>
+  {% for angle in '012345' %}<g transform="rotate({% widthratio forloop.counter0 6 360 %})">
+    <path d="M0-53V-111L96-55 0-53-96-55 0-111" opacity=".65"/>
+    <use href="#node" y="-111"/><use href="#node" y="-53"/>
+    <ellipse rx="39" ry="112" opacity=".35"/>
+  </g>{% endfor %}
+  <path d="M0-32Q3-3 32 0Q3 3 0 32Q-3 3-32 0Q-3-3 0-32" fill="white"/></g>
+  {% else %}
+  <path d="M240 182v94m-81-111-85 43v38m244-81 85 43v38M80 80l160 80 160-80" stroke-dasharray="6 6"/>
+  <use href="#node" x="74" y="246"/><use href="#node" x="403" y="246"/><use href="#node" x="240" y="276"/>
+  {% for y in '210' %}<g transform="translate(0 {% widthratio y 1 50 %})">
+    <path d="M122 91v35l118 52 118-52V91L240 40Z" fill="#082941"/>
+    <path d="M122 91l118 52 118-52-118-51Z" fill="url(#glass)"/>
+    <path d="M240 143v35m-96-60 61 27m69-1 4-2m10-4 4-2m10-4 4-2" stroke-width="4"/>
+  </g>{% endfor %}
+  {% endif %}
+</svg>

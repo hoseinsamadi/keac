@@ -11,9 +11,31 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 from pathlib import Path
+import os
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load an ignored local .env file for development. Environment variables take
+# precedence, so production deployments can provide the key through the host.
+LOCAL_ENV_FILE = BASE_DIR / ".env"
+if LOCAL_ENV_FILE.is_file():
+    for env_line in LOCAL_ENV_FILE.read_text(encoding="utf-8").splitlines():
+        env_line = env_line.strip()
+        if not env_line or env_line.startswith("#") or "=" not in env_line:
+            continue
+        env_name, env_value = env_line.split("=", 1)
+        env_name = env_name.strip()
+        env_value = env_value.strip().strip("\"'")
+        if env_name:
+            os.environ.setdefault(env_name, env_value)
+
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        "Set DJANGO_SECRET_KEY in the environment or in the ignored local .env file."
+    )
 
 
 
@@ -52,6 +74,7 @@ TEMPLATES = [
             'context_processors': [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
+                'keac.catalog.service_catalog',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
@@ -60,6 +83,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'main.wsgi.application'
+ASGI_APPLICATION = 'main.asgi.application'
 
 
 

@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+body{margin:0;color:#092640;font:16px/2 KeacUI,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ol{margin:0}
+main h2{font-size:clamp(23px,2.4vw,36px);line-height:1.6}
+main p{color:#405c70;max-width:55ch;margin-top:12px}
+.intro{background:radial-gradient(circle at 20% 45%,#adf4e3,transparent 36%),linear-gradient(115deg,#ddf7f5,#f5fafc);overflow:hidden}
+.duo{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4%;padding-block:clamp(42px,5vw,78px)}
+.over,.actions,aside,summary{display:flex;align-items:center;gap:16px;font-weight:bold}
+.over{color:#087467;font-size:15px;gap:10px}
+.over:before{content:"";height:3px;width:28px;background:#11b39e}
+.over i{height:5px;width:5px;border-radius:50%;background:currentColor}
+h1{font-size:clamp(48px,6.6vw,96px);line-height:1.55;letter-spacing:-.04em}
+em{color:#008477;font-style:normal}
+.intro h2{font-size:clamp(21px,2vw,30px)}
+.intro p{font-size:17px}
+.actions{margin-top:30px;flex-wrap:wrap;gap:24px}
+.cta{display:inline-block;background:#062842;color:white;border-radius:14px;padding:12px 23px;box-shadow:0 10px 24px #052d461c}
+.cta:hover{background:#00786e}
+.portrait{display:grid;place-items:center;position:relative;isolation:isolate}
+.portrait:before,.portrait:after{content:"";position:absolute;width:82%;aspect-ratio:1;border:1px solid #fff;border-radius:50%;z-index:-1;background:#ffffff50}
+.portrait:after{width:98%;background:none;border-style:dashed;border-color:#148f823d}
+.portrait img{width:100%;height:clamp(340px,34vw,480px);object-fit:contain;filter:drop-shadow(0 18px 16px #03465721)}
+.explore,.journey,.catalog{padding-block:clamp(42px,5vw,76px)}
+.explore h2,.journey h2{margin:8px 0 28px}
+.showcase{position:relative;display:grid;align-items:center;min-height:380px}
+.showcase:before{content:"";position:absolute;inset:0 auto 0 0;width:46%;border-radius:30px;background:linear-gradient(135deg,#e5f9f7,#eff4fc)}
+.options{width:49%}
+details[name]{border-bottom:1px solid #d5e5ea;padding-block:18px}
+details[name] summary{font-size:20px;cursor:pointer;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}
+details[name] summary:after{content:"+";display:grid;place-items:center;width:34px;height:34px;background:#e2f6f3;color:#067669;border-radius:50%;line-height:1}
+details[name][open] summary{color:#007968}
+details[name][open] summary:after{content:"−";background:#007968;color:white}
+.options img{position:absolute;left:2%;top:4%;height:92%;width:42%;object-fit:contain}
+.showcase:not(:has(details[open])):before{background:#effaf8 url('../images/simorgh-mascot-logo.webp') center/contain no-repeat}
+.journey{background:#06233e;color:white}
+.journey .over{color:#52e7cd}
+.journey p{color:#c1d5e3}
+ol{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;list-style:none;padding:0;counter-reset:steps;margin-bottom:32px}
+li{counter-increment:steps;border-top:1px solid #ffffff40;padding-top:22px}
+li h3:before{content:counter(steps,persian);display:inline-grid;place-items:center;background:#52e7cd;color:#052b43;width:36px;border-radius:50%;margin-left:12px}
+.journey ol+p{font-size:14px;max-width:none}
+article{border-bottom:1px solid #e1eaef;padding:22px 0;overflow-wrap:anywhere;margin-bottom:28px}
+article a{color:#007968;font-weight:bold}
+aside{background:#def7f2;justify-content:space-between;border-radius:24px;padding:36px}
+aside h2{font-size:clamp(21px,2vw,28px)}
+@media(max-width:800px){
+.duo,ol{grid-template-columns:100%;gap:24px}
+.portrait{width:min(90%,340px);margin:auto}
+.portrait img{height:260px}
+.actions{gap:15px;font-size:14px}
+.cta{padding:10px 14px}
+.options{width:100%}
+.showcase{min-height:0}
+.showcase:before{display:none}
+.options img{position:static;width:100%;height:235px;display:block;margin-top:18px;background:#effaf8;border-radius:22px}
+details[name] summary{font-size:18px}
+aside{flex-direction:column;text-align:center;padding:24px}
+}
