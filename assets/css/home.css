@@ -1,0 +1,73 @@
+@font-face{font-family:Vazir;src:url('../fonts/7-Vazir/Vazir.woff2');font-display:swap}
+@font-face{font-family:Vazir;src:url('../fonts/7-Vazir/Vazir-Bold.woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#092441;font:16px/2 Vazir,Tahoma,sans-serif}
+.container{width:min(90%,1200px);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover{color:#00867e}
+.announcement,.menu-toggle{display:none}
+.site-header,.nav-wrap,.brand,.main-nav,.actions,.footer-main,.footer-bottom,.company-facts{display:flex;align-items:center;justify-content:space-between}
+.site-header{position:relative;z-index:2;padding:0 max(5%,(100% - 1200px)/2);height:84px}
+.nav-wrap{width:auto;margin:0}
+.brand{gap:12px;line-height:1.4}
+.brand-name strong{display:block;font:800 23px Arial;letter-spacing:3px}
+.brand-name small{font-size:12px}
+.navigation-row{width:64%;margin:0}
+.main-nav{font-size:15px}
+.main-nav a:first-child{color:#007e78;border-bottom:2px solid #0bb9ab}
+.nav-cta,.primary,.actions a{display:inline-flex;align-items:center;justify-content:center;padding:8px 24px;border-radius:9px;font-weight:bold}
+.nav-cta{background:#072943;color:white}
+.nav-cta:hover{background:#005e63;color:white}
+.lead{background:#04152b url('../images/keac-infrastructure.webp') center/cover;color:white;padding:clamp(72px,7vw,118px) 0}
+.label,.section-kicker{display:flex;align-items:center;gap:12px;color:#007a75;font-size:15px;font-weight:bold}
+.label:before,.section-kicker:before{content:'';width:32px;height:3px;background:#11bfae}
+.lead .label,.lead span,.process .label{color:#52ead7}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(48px,5.3vw,80px);line-height:1.38;margin:18px 0}
+p{color:#4d6275}
+.lead p{max-width:min(48%,530px);font-size:18px;color:#dae6ef}
+.actions{justify-content:start;gap:16px;margin-top:32px}
+.actions a:last-child{border:1px solid #ffffff70}
+.primary{background:#46e3cd;color:#042439}
+.primary:hover,.actions a:hover{background:white;color:#06394b}
+.block{padding-block:76px}
+h2{font-size:clamp(26px,3vw,38px);line-height:1.6;margin:8px 0 26px}
+.cards,.pair,ol{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+article{border:1px solid #dce7ed;border-radius:16px;padding:24px 19px;background:linear-gradient(155deg,#f3fafb,white)}
+svg{width:36px;height:36px;stroke:#008d87;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+h3{margin:15px 0 6px;font-size:19px}
+article p{font-size:15px}
+.pair{grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.highlights{background:#edf6f8;padding:64px 0}
+.pair a{display:inline-block;margin-top:18px;color:#006962;font-weight:bold;border-bottom:1px solid}
+.pair img{width:100%;height:auto;border-radius:20px}
+.about-copy p{margin-bottom:14px}
+.company-facts{font-size:14px;border-top:1px solid #dae7eb;padding-top:16px}
+.company-facts strong{display:block}
+.process,footer{background:#07243d;color:white}
+ol{grid-template-columns:repeat(3,1fr);padding:0;list-style-position:inside;margin:24px 0 36px}
+li{border-top:1px solid #ffffff40;padding-top:14px}
+li::marker{color:#52ead7}
+footer{background:#03172b;font-size:14px}
+footer img{filter:brightness(0) invert(1)}
+footer p,.footer-bottom{color:#bfd1df}
+.footer-main,.footer-bottom{padding-block:22px;gap:12px;flex-wrap:wrap}
+.footer-bottom{border-top:1px solid #ffffff26}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(3,1fr)}.navigation-row{width:68%}.main-nav{font-size:14px}.nav-cta{padding:7px 12px}}
+@media(max-width:850px){
+.site-header{height:72px}.nav-wrap{width:100%}.navigation-row{width:0}
+.menu-toggle{display:grid;gap:6px;padding:14px 10px;background:white;border:1px solid #cddce3;border-radius:8px}
+.menu-toggle span{width:20px;height:2px;background:#07243d}
+.main-nav{display:none;position:absolute;inset:100% 0 auto;background:white;padding:16px 5%;box-shadow:0 12px 18px #04182a22}
+.main-nav.open{display:grid;gap:12px}
+.pair,ol{grid-template-columns:1fr;gap:28px}
+.lead{background-image:linear-gradient(90deg,#02192e33,#02152bdd 62%),url('../images/keac-infrastructure.webp')}
+.lead p{max-width:75%;font-size:16px}
+.cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+.lead{padding:44px 0 160px;background:linear-gradient(#03152b 0%,#03152bfa 46%,#03152b99 72%,transparent),url('../images/keac-infrastructure.webp') left bottom/auto 65% no-repeat,#03152b}
+h1{font-size:10vw}.lead p{max-width:100%}.actions{gap:10px}.actions a{padding:8px 15px;font-size:14px}
+.cards{grid-template-columns:1fr}.block,.highlights{padding-block:46px}.company-facts{font-size:12px}.footer-main,.footer-bottom{flex-direction:column}
+}
+.cards article a{display:flex;flex-direction:column;height:100%;gap:6px}.cards article a span{color:#00716b;font-size:14px;margin-top:auto;padding-top:16px}.cards article:hover{border-color:#00ab9c}

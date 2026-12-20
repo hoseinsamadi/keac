@@ -1,0 +1,75 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>درباره ما | کیوان ارتباطات عصر کاسپین</title>
+  <meta name="description" content="با تاریخچه، مجوز ICT، تیم مدیریت و ارزش‌های کیوان ارتباطات عصر کاسپین در قزوین آشنا شوید.">
+  <link rel="icon" href="{% static 'images/keac-logo-transparent.png' %}">
+  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/about.css' %}">
+</head>
+<body>
+{% include 'site_nav.html' %}
+<main>
+  <header class="cover">
+    <img src="{% static 'images/keac-corporate.png' %}" alt="تصویر مفهومی از تیم فنی در مرکز داده" fetchpriority="high">
+    <div class="k-wrap">
+      <div class="tag">درباره ما</div>
+      <h1>کیوان ارتباطات<br><span>عصر کاسپین</span></h1>
+      <p>ما در قزوین شبکه و سامانه‌های نظارت تصویری را طراحی و پشتیبانی می‌کنیم. امروز تجربهٔ کار در زیرساخت شهری را به حوزهٔ داده و توسعهٔ نرم‌افزار هم آورده‌ایم.</p>
+      <nav aria-label="بخش‌های درباره ما">
+        <a href="#history">تاریخچه و مجوز ↓</a><a href="#people">تیم مدیریت</a><a href="#values">ارزش‌ها</a>
+      </nav>
+    </div>
+  </header>
+  <dl class="k-wrap facts">
+    <div><dt>تجربهٔ تیم</dt><dd>نزدیک به ۲۰ سال</dd></div>
+    <div><dt>سال تأسیس شرکت</dt><dd>۱۳۹۹</dd></div>
+    <div><dt>مرکز شرکت</dt><dd>قزوین</dd></div>
+    <div><dt>حوزهٔ مجوز</dt><dd lang="en">ICT</dd></div>
+  </dl>
+  <section id="history" class="k-wrap split block">
+    <div>
+      <div class="tag">تاریخچهٔ کیوان</div>
+      <h2>از زیرساخت شهری تا سلامت دیجیتال</h2>
+      <aside>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 10v12q0 14 18 23 18-9 18-23V10Z M15 23l6 6 12-13"/></svg>
+        <h3>مجوز فعالیت در حوزهٔ ICT</h3>
+        <p>فناوری اطلاعات و ارتباطات</p>
+        <div>شناسهٔ ملی شرکت <b>۱۴۰۰۹۱۷۶۱۸۰</b></div>
+      </aside>
+    </div>
+    <ol>
+      <li><h3>تجربهٔ فنی پیش از تأسیس</h3><p>پیش از شکل‌گیری کیوان، اعضای تیم در طراحی، اجرا و نگهداری شبکه‌های سازمانی و سامانه‌های نظارت تصویری تجربه کسب کردند.</p></li>
+      <li><h3>۱۳۹۹  ·  تأسیس در قزوین</h3><p>با تأسیس کیوان ارتباطات عصر کاسپین، خدمات زیرساخت و پشتیبانی تیم در قالب یک شرکت ادامه پیدا کرد.</p></li>
+      <li><h3>همکاری با شهرداری‌های استان</h3><p>پشتیبانی دوربین‌ها و سرورهای کنترل ترافیک شهرداری قزوین و همکاری فنی با شهرداری‌های تاکستان و شال بخشی از سوابق ماست.</p><a href="{% url 'projects' %}">مشاهدهٔ نقشهٔ پروژه‌ها ←</a></li>
+      <li><h3>امروز  ·  داده، نرم‌افزار و هوش مصنوعی</h3><p>در کنار خدمات شبکه، روی هوش تجاری و کاربردهای هوش مصنوعی کار می‌کنیم. پلتفرم سیمرغ سلامت محصول تیم ما در حوزهٔ سلامت دیجیتال است.</p><a href="{% url 'products' %}">معرفی سیمرغ سلامت ←</a></li>
+    </ol>
+  </section>
+  <section id="people" class="block">
+    <div class="k-wrap">
+      <div class="tag">افراد کلیدی</div>
+      <div class="heading"><h2>تیم مدیریت کیوان</h2><a href="{% url 'team' %}">صفحهٔ اعضای شرکت ←</a></div>
+      <div class="pair">
+        <article><img src="{% static 'images/keac-ceo.jpg' %}" alt="بردیا مهرابی کلیشمی" loading="lazy"><div><p>مدیرعامل</p><h3>بردیا مهرابی کلیشمی</h3></div></article>
+        <article><img src="{% static 'images/keac-chair-original.jpg' %}" alt="آبتین مهرابی کلیشمی" loading="lazy"><div><p>رئیس هیئت‌مدیره</p><h3>آبتین مهرابی کلیشمی</h3></div></article>
+      </div>
+    </div>
+  </section>
+  <section id="values" class="k-wrap block">
+    <div class="tag">ارزش‌های سازمانی</div>
+    <h2>در همکاری با شما چه چیزهایی برایمان مهم است؟</h2>
+    <div class="values">
+      <article><h3>شفافیت در تصمیم‌گیری</h3><p>پیش از اجرا، هزینه‌ها و محدودیت‌های هر گزینه را توضیح می‌دهیم تا بتوانید راهکار مناسب را انتخاب کنید.</p></article>
+      <article><h3>مسئولیت‌پذیری در پشتیبانی</h3><p>وقتی مشکلی پیش می‌آید، پیگیری آن و اطلاع‌رسانی دربارهٔ روند رفع اختلال را بخشی از کارمان می‌دانیم.</p></article>
+      <article><h3>احترام به حریم خصوصی</h3><p>در پروژه‌های شبکه، نظارت تصویری و سلامت، دسترسی به اطلاعات باید متناسب با مسئولیت هر فرد باشد.</p></article>
+    </div>
+    <a class="contact" href="{% url 'contact' %}">گفت‌وگو با تیم کیوان ←</a>
+  </section>
+</main>
+{% include 'site_footer.html' %}
+<script src="{% static 'js/keac.js' %}?v=4" defer></script>
+</body>
+</html>

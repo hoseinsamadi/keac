@@ -16,8 +16,9 @@ class ProductAdmin(admin.ModelAdmin):
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):
-    list_display = ("name", "email", "phone", "created_at")
-    readonly_fields = ("name", "email", "phone", "message", "created_at")
+    list_filter = ("service",)
+    list_display = ("name", "service", "email", "phone", "created_at")
+    readonly_fields = ("name", "service", "email", "phone", "message", "created_at")
     ordering = ("-created_at",)
 
     def has_add_permission(self, request):

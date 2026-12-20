@@ -2,9 +2,6 @@ from main.settings import *
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-kas=^y6!pqhl+otsg7fc%l1sogmoy95ih6k7i=_a*e!%9^e^qb'
-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 

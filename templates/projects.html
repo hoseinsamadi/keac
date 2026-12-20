@@ -1,17 +1,75 @@
-{% extends 'company_page.html' %}
-{% block title %}پروژه‌ها{% endblock %}
-{% block heading %}پروژه‌های شرکت{% endblock %}
-{% block content %}
-  {% for label, projects in groups %}
-    <section class="project-group">
-      <h2>{{ label }}</h2>
-      <div class="page-grid">
-        {% for project in projects %}
-          <article class="page-card"><h3>{{ project.title }}</h3>{{ project.description|linebreaks }}</article>
-        {% empty %}
-          <p>هنوز پروژه‌ای در این بخش منتشر نشده است.</p>
-        {% endfor %}
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پروژه‌ها و مشتریان | کیوان ارتباطات عصر کاسپین</title>
+  <meta name="description" content="سوابق پشتیبانی فنی کیوان در شهرداری‌های قزوین، تاکستان و شال و پروژه‌های شرکت در استان قزوین">
+  <link rel="icon" href="{% static 'images/keac-logo-transparent.png' %}">
+  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/projects.css' %}">
+</head>
+<body>
+{% include 'site_nav.html' %}
+<main>
+  <section class="atlas">
+    <div class="k-wrap spread">
+      <div>
+        <div class="eyebrow">نزدیک به ۲۰ سال تجربه در فناوری اطلاعات و ارتباطات</div>
+        <h1>پروژه‌ها و <span>مشتریان</span></h1>
+        <p>برای مشاهدهٔ سابقهٔ همکاری با هر شهرداری، نام شهر را از فهرست یا روی نقشه انتخاب کنید.</p>
+        <nav class="cities" aria-label="سوابق شهرداری‌ها">
+          <a href="#qazvin">قزوین</a><a href="#takestan">تاکستان</a><a href="#shal">شال</a>
+        </nav>
+        <div class="records" aria-live="polite">
+          <article id="qazvin">
+            <h2>شهرداری قزوین</h2>
+            <strong>سامانهٔ کنترل ترافیک شهری</strong>
+            <p>در قزوین، پشتیبانی فنی دوربین‌های کنترل ترافیک و سرورهای این سامانه را بر عهده داشتیم.</p>
+          </article>
+          <article id="takestan">
+            <h2>شهرداری تاکستان</h2>
+            <strong>پشتیبانی فناوری اطلاعات</strong>
+            <p>در شهرستان تاکستان، با تیم شهرداری در زمینهٔ خدمات فنی و پشتیبانی فناوری اطلاعات همکاری کردیم.</p>
+          </article>
+          <article id="shal">
+            <h2>شهرداری شال</h2>
+            <strong>خدمات فنی و پشتیبانی</strong>
+            <p>در شهر شال از شهرستان بوئین‌زهرا، خدمات پشتیبانی فنی به شهرداری ارائه کردیم.</p>
+          </article>
+        </div>
       </div>
-    </section>
-  {% endfor %}
-{% endblock %}
+      <figure>
+        <figcaption>استان قزوین <small>۳ شهرداری</small></figcaption>
+        <div class="map">
+          {% include 'qazvin_map.svg' %}
+          <a href="#qazvin" style="left:59%;top:39.9%"><span>قزوین</span></a>
+          <a href="#takestan" style="left:46%;top:52.5%"><span>تاکستان</span></a>
+          <a href="#shal" style="left:49.1%;top:63.4%"><span>شال</span></a>
+        </div>
+        <div class="credit">موقعیت تقریبی شهرها · <a href="https://www.geoboundaries.org/">geoBoundaries</a> / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
+      </figure>
+    </div>
+  </section>
+  <div class="k-wrap archive">
+    {% for label, projects in groups %}
+      {% if projects %}
+        <section>
+          <h2>{{ label }}</h2>
+          <div class="cards">
+            {% for project in projects %}
+              <article><h3>{{ project.title }}</h3>{{ project.description|linebreaks }}</article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    {% endfor %}
+    <aside><h2>برای سازمان خود به پشتیبانی نیاز دارید؟</h2><a href="{% url 'contact' %}">گفت‌وگو با تیم کیوان ←</a></aside>
+  </div>
+</main>
+{% include 'site_footer.html' %}
+<script src="{% static 'js/keac.js' %}?v=4" defer></script>
+<script src="{% static 'js/projects.js' %}" defer></script>
+</body>
+</html>
