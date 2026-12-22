@@ -1,0 +1,61 @@
+{% load static management_ui %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if item %}{{ item.seo_title|default:item.title }}{% else %}مجله تخصصی کیوان | مقالات و اخبار فناوری{% if posts.number > 1 %} | صفحه {{ posts.number|digits }}{% endif %}{% endif %}</title>
+  <meta name="description" content="{% if item %}{{ item.description|default:item.summary|truncatechars:200 }}{% else %}راهنماهای عملی شبکه، نظارت تصویری، هوش تجاری و نرم‌افزار و اخبار کیوان ارتباطات عصر کاسپین{% endif %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path|iriencode }}{% if posts.number > 1 and not filtered %}?page={{ posts.number }}{% endif %}">
+  {% if filtered or item and not item.indexed %}<meta name="robots" content="noindex,follow">{% endif %}
+  <meta property="og:type" content="{% if item %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{% if item %}{{ item.seo_title|default:item.title }}{% else %}مجله کیوان{% endif %}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% if item.cover %}{{ item.cover.url }}{% else %}{% static 'images/keac-infrastructure.webp' %}{% endif %}">
+  {% if item %}<meta property="og:description" content="{{ item.description|default:item.summary }}">
+  <meta property="article:published_time" content="{{ item.publish_at|date:'c' }}">{% endif %}
+  <link rel="icon" href="{% static 'images/keac-logo-transparent.webp' %}">
+  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=6">
+  <link rel="stylesheet" href="{% static 'css/magazine.css' %}">
+</head>
+<body>
+{% include 'site_nav.html' %}
+<main>
+{% if item %}
+  <article class="reading">
+    <a href="{% url 'magazine' %}">مجله کیوان</a> / <a href="{% url 'magazine' %}?category={{ item.category_id }}">{{ item.category }}</a>
+    <h1>{{ item.title }}</h1>
+    <div class="meta">{{ item.get_kind_display }} · تحریریه کیوان · <time datetime="{{ item.publish_at|date:'c' }}">{{ item.publish_at|date:"Y/m/d"|digits }}</time></div>
+    <p class="lead">{{ item.summary }}</p>
+    {% if item.cover %}<img src="{{ item.cover.url }}" alt="{{ item.alt|default:item.title }}">{% endif %}
+    <div class="body">{{ item.body|linebreaks }}</div>
+    {% if related %}<h2>مطالب مرتبط</h2>{% for row in related %}<a class="more" href="{{ row.get_absolute_url }}">{{ row.title }}</a>{% endfor %}{% endif %}
+    <a class="back" href="{% url 'magazine' %}">بازگشت به مجله</a>
+  </article>
+{% else %}
+  <header><div class="k-wrap"><span>مقالات و اخبار فناوری</span><h1>مجلهٔ کیوان</h1></div></header>
+  <div class="k-wrap magazine">
+    <form method="get">
+      <input type="search" aria-label="جست‌وجو در مجله" name="q" value="{{ query }}" placeholder="جست‌وجو در مطالب…" maxlength="100">
+      <select aria-label="نوع مطلب" name="kind"><option value="">همه مطالب</option><option value="article" {% if kind == 'article' %}selected{% endif %}>مقاله</option><option value="news" {% if kind == 'news' %}selected{% endif %}>اخبار</option></select>
+      <select aria-label="دسته‌بندی" name="category"><option value="">همه دسته‌ها</option>{% for cat in categories %}<option value="{{ cat.pk }}" {% if category == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select>
+      <button>جست‌وجو</button>
+      {% if filtered %}<a href="{% url 'magazine' %}">حذف فیلترها</a>{% endif %}
+    </form>
+    <div class="stories">
+    {% for row in posts %}
+      <a class="story {% if forloop.first and posts.number == 1 and not filtered %}hero{% endif %}" href="{{ row.get_absolute_url }}">
+        {% if row.cover %}<img src="{{ row.cover.url }}" alt="{{ row.alt }}" {% if not forloop.first %}loading="lazy"{% endif %}>{% else %}<div class="fallback">{{ row.category }}</div>{% endif %}
+        <div class="copy"><div class="meta"><span>{{ row.category }}</span> {{ row.get_kind_display }} · <time datetime="{{ row.publish_at|date:'c' }}">{{ row.publish_at|date:"Y/m/d"|digits }}</time></div>
+        <h2>{{ row.title }}</h2><p>{{ row.summary }}</p><b>ادامه مطلب ←</b></div>
+      </a>
+    {% empty %}<div class="empty"><h2>مطلبی پیدا نشد</h2>{% if filtered %}<a href="{% url 'magazine' %}">نمایش همه مطالب</a>{% endif %}</div>{% endfor %}
+    </div>
+    {% if posts.has_other_pages %}<nav>{% if posts.has_previous %}<a href="{% querystring page=posts.previous_page_number %}">قبلی</a>{% endif %} صفحه {{ posts.number|digits }} از {{ posts.paginator.num_pages|digits }} {% if posts.has_next %}<a href="{% querystring page=posts.next_page_number %}">بعدی</a>{% endif %}</nav>{% endif %}
+  </div>
+{% endif %}
+</main>
+{% include 'site_footer.html' %}
+<script src="{% static 'js/keac.js' %}?v=6" defer></script>
+<script src="{% static 'js/magazine.js' %}" defer></script>
+</body>
+</html>

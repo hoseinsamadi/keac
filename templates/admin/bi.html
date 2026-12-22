@@ -1,0 +1,48 @@
+{% extends "admin/base_site.html" %}
+{% load static management_ui %}
+{% block extrahead %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/bi.css' %}">{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<div class="board bi">
+<header class="welcome">
+  <div><span>گزارش عملکرد کیوان</span><h1>داشبورد مدیریتی</h1><div>{{ start|digits }} تا {{ end|digits }} · مبالغ به تومان</div></div>
+  <div class="exports"><a href="?days={{ days }}&export=xlsx">دانلود Excel</a><a href="?days={{ days }}&export=pdf">دانلود PDF</a></div>
+</header>
+<nav><div class="periods">
+<a href="?days=30" {% if days == 30 %}aria-current="page"{% endif %}>۳۰ روز</a>
+<a href="?days=90" {% if days == 90 %}aria-current="page"{% endif %}>۹۰ روز</a>
+<a href="?days=180" {% if days == 180 %}aria-current="page"{% endif %}>۱۸۰ روز</a>
+<a href="?days=365" {% if days == 365 %}aria-current="page"{% endif %}>۳۶۵ روز</a></div>
+{% if perms.keac.add_receipt %}<a href="{% url 'admin:keac_receipt_add' %}">＋ ثبت دریافتی قرارداد</a>{% endif %}</nav>
+{% include "admin/results.html" %}
+<div class="kpis">
+<section>فروش قطعی<strong>{{ sales|money }}</strong></section>
+<section>کل وصولی<strong>{{ received|money }}</strong></section>
+<section>تیکت‌های رفع‌شده<strong>{{ solved|digits }}</strong></section>
+<section>رضایت مشتریان<strong>{% if votes %}{{ rating|digits }} از ۵{% else %}بدون نظر{% endif %}</strong></section>
+</div>
+{% if incomplete %}<p>{{ incomplete|digits }} فروش موفق بدون تاریخ قطعی در گزارش محاسبه نشده است.</p>{% endif %}
+<div class="panels">
+<section><h2>روند فروش و دریافت</h2>
+<p class="legend"><i></i>فروش قطعی <i></i>وصول قراردادها</p>
+{% for label,a,b,aw,bw in bars %}
+<div class="chart"><time>{{ label|digits }}</time><div><div class="track"><i style="width:{{ aw }}%"></i></div><div class="track"><i style="width:{{ bw }}%"></i></div></div><div><b>{{ a|money }}</b><b>{{ b|money }}</b></div></div>
+{% endfor %}<p>هر ردیف از تاریخ مشخص‌شده تا پیش از ردیف بعدی است.</p>
+</section>
+<section><h2>رضایت از پشتیبانی</h2><p>{{ votes|digits }} نظر ثبت‌شده</p>
+{% for score,count,width in scores %}<div class="vote"><b>{{ score|digits }} ★</b><div class="track"><i style="width:{{ width }}%"></i></div><span>{{ count|digits }} نظر</span></div>{% endfor %}
+<p>هر تیکت رفع‌شده یا بسته یک امتیاز می‌گیرد.</p></section>
+</div>
+<div class="panels">
+<section><h2>عملکرد کارشناسان</h2>
+<div class="scroll"><table><thead><tr><th>کارشناس</th><th>اولین پاسخ</th><th>میانگین زمان پاسخ (دقیقه)</th><th>رفع مشکل</th><th>نظر</th></tr></thead><tbody>
+{% for name,n,m,s,v in team %}<tr><td>{{ name }}</td><td>{{ n|digits }}</td><td>{{ m|default_if_none:"—"|digits }}</td><td>{{ s|digits }}</td><td>{{ v|digits }}</td></tr>
+{% empty %}<tr><td colspan="5">فعالیتی در این بازه ثبت نشده است.</td></tr>{% endfor %}</tbody></table></div>
+<p>پاسخ، رفع مشکل و امتیاز بر اساس تاریخ هر رویداد محاسبه می‌شوند. نظر به اولین کارشناس رفع مشکل نسبت داده می‌شود.</p></section>
+<section><h2>وصول به تفکیک قرارداد</h2>
+{% for number,amount in contracts %}<div class="payment"><span>{{ number }}</span><b>{{ amount|money }}</b></div>{% empty %}<p>دریافتی در این بازه ثبت نشده است.</p>{% endfor %}</section>
+</div>
+</div>
+{% endblock %}

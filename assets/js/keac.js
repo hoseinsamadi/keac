@@ -37,5 +37,5 @@
       button.focus();
     }
   });
-  matchMedia('(max-width: 900px)').addEventListener('change', close);
+  matchMedia('(max-width: 1050px)').addEventListener('change', close);
 })();

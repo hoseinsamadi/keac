@@ -1,0 +1,29 @@
+.bi .welcome{padding:28px 32px;flex-wrap:wrap}
+.bi nav,.exports,.periods,.payment,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bi nav,.payment{justify-content:space-between;padding:18px 0}
+.bi nav a,.exports a{background:white;border-radius:10px;padding:8px 14px;font-weight:bold;color:#0b3450}
+.bi nav a[aria-current]{background:#092b47;color:white}
+.exports a:first-child{background:#58ebce}
+.bi .kpis,.bi .panels{display:grid;gap:16px;margin-bottom:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.bi .panels{grid-template-columns:1.7fr 1fr}
+.bi section{background:white;border-radius:20px;border:1px solid #dce8ee;padding:22px;min-width:0;box-shadow:0 8px 22px #16446a08}
+.bi strong{font-size:clamp(20px,2vw,32px);display:block;color:#0a3151;overflow-wrap:anywhere}
+.bi p,.bi time{font-size:14px;color:#50677b}
+.chart,.vote{display:grid;align-items:center;grid-template-columns:90px 1fr minmax(55px,auto);gap:12px;padding:7px 0}
+.chart b{display:block;font-size:14px;line-height:1.5;text-align:left;color:#2456a4}
+.chart b+b{color:#00786b}
+.track{background:#eef3f7;border-radius:6px;margin:8px 0;height:12px;overflow:hidden}
+.track i,.legend i{display:block;background:#3169c6;height:100%;border-radius:6px}
+.track+.track i,.legend i+i,.vote i{background:#0cae95}
+.legend i{width:12px;height:12px}
+.vote{grid-template-columns:50px 1fr 65px;padding:15px 0}
+.vote b{color:#99600b}
+.bi .scroll{overflow:auto;margin-top:16px}
+.bi table{width:100%}
+.bi th,.bi td{font-size:14px;padding:10px;white-space:normal}
+.bi th{background:#edf6fa}
+.payment{border-bottom:1px solid #dfe9ef;overflow-wrap:anywhere}
+@media(max-width:950px){.bi .panels{grid-template-columns:100%}.bi .kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.bi section,.bi .welcome{padding:14px}.bi nav a,.exports a{padding:6px 9px;font-size:14px}.chart{grid-template-columns:78px minmax(20px,1fr) auto;gap:6px}.bi .kpis{gap:8px}.bi .chart b{font-size:12px}.bi .chart time{font-size:12px}.bi table{min-width:460px}}
+
+@media(min-width:901px){.bi .kpis:has(>section:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -15,14 +15,9 @@ server {
 
     location /static/ {
         alias /srv/keac/static/;
-        expires 30d;
-        add_header Cache-Control "public, immutable";
-    }
-
-    location /media/ {
-        alias /srv/keac/media/;
-        expires 7d;
-        add_header X-Content-Type-Options nosniff always;
+        expires 1h;
+        gzip on;
+        gzip_types text/css application/javascript text/javascript image/svg+xml;
     }
 
     location / {

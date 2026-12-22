@@ -1,9 +1,27 @@
 {% extends "admin/base.html" %}
 {% load static %}
-{% block extrahead %}
+{% block title %}{{ title }} | مدیریت کیوان{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
+{% block responsive %}
 {{ block.super }}
-<link rel="icon" href="{% static 'images/keac-logo-transparent.png' %}">
+<link rel="stylesheet" href="{% static 'css/management.css' %}">
+<link rel="icon" href="{% static 'images/keac-logo-transparent.webp' %}">
+<script src="{% static 'js/management.js' %}" defer></script>
 {% endblock %}
 {% block branding %}
-<div id="site-name"><a href="{% url 'admin:index' %}"><img src="{% static 'images/keac-logo-transparent.png' %}" alt="" width="34" height="34" style="vertical-align:middle;border-radius:5px"> مدیریت کیوان ارتباطات عصر کاسپین</a></div>
+<div id="site-name"><a href="{% url 'admin:index' %}"><img src="{% static 'images/keac-logo-transparent.webp' %}" width="42" height="42" alt="">مدیریت کیوان</a></div>
+{% endblock %}
+{% block usertools %}
+{% if has_permission %}
+<div id="user-tools">
+{% if perms.keac.view_invoice and perms.keac.view_expense and perms.keac.view_receipt %}<a href="{% url 'finance' %}">امور مالی</a>{% endif %}
+{% if perms.keac.view_bi %}<a href="{% url 'bi' %}">داشبورد مدیریتی</a>{% endif %}
+{% if perms.keac.view_contract and perms.keac.view_equipment and perms.keac.view_maintenance %}<a href="{% url 'operations' %}">قراردادها و سرویس</a>{% endif %}<span>{{ user.get_short_name|default:user.get_username }}</span>
+<a href="{% url 'admin:index' %}">پیشخوان</a>
+{% if perms.keac.view_customer or perms.keac.change_customer %}{% if perms.keac.view_deal or perms.keac.change_deal %}<a href="{% url 'crm' %}">مشتریان و فروش</a>{% endif %}{% endif %}
+{% if perms.keac.dispatch_ticket or perms.keac.handle_ticket %}<a href="{% url 'support' %}">پنل پشتیبانی</a>{% endif %}<a href="{% url 'home' %}">مشاهده سایت</a>
+{% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">تغییر گذرواژه</a>{% endif %}
+<form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">خروج</button></form>
+</div>
+{% endif %}
 {% endblock %}

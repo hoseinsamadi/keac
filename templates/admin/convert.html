@@ -1,0 +1,12 @@
+{% extends 'admin/base_site.html' %}
+{% block nav-sidebar %}{% endblock %}
+{% block content %}
+<div class="module" style="max-width:720px;padding:24px">
+<h2>{{ entry.name }} · {{ entry.get_service_display }}</h2>
+<p>{{ entry.phone }} {{ entry.email }}</p>{{ entry.message|linebreaks }}
+{% for customer in candidates %}<p>اطلاعات تماس مشابه با پروندهٔ <b>{{ customer.name }}</b> پیدا شد. برای استفاده از این پرونده آن را از فهرست انتخاب کنید.</p>{% endfor %}
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<p>مسئول فروش شما هستید و پیگیری برای فردا ثبت می‌شود. هر دو مورد در صفحه فرصت قابل تغییرند.</p>
+<input type="submit" value="ثبت فرصت فروش"> <a href="{% url 'crm' %}">انصراف</a></form>
+</div>
+{% endblock %}

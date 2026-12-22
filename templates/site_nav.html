@@ -16,13 +16,14 @@
         </div>
       </details>
       <a href="{% url 'projects' %}" {% if page == 'projects' %}aria-current="page"{% endif %}>پروژه‌ها و مشتریان</a>
-      <a href="{% url 'products' %}" {% if page == 'products' %}aria-current="page"{% endif %}>محصولات</a>
+      <a href="{% url 'products' %}" {% if page == 'products' or page == 'product' or page == 'product_id' %}aria-current="page"{% endif %}>محصولات</a>
+      <a href="{% url 'magazine' %}" {% if page == 'magazine' or page == 'post' %}aria-current="page"{% endif %}>مجله</a>
       <details>
         <summary>درباره کیوان</summary>
         <div>
           <a href="{% url 'about' %}" {% if page == 'about' %}aria-current="page"{% endif %}>درباره ما</a>
           <a href="{% url 'team' %}" {% if page == 'team' %}aria-current="page"{% endif %}>اعضای شرکت</a>
-          <a href="{% url 'home' %}#process">مراحل همکاری</a>
+          <a href="{% url 'home' %}#process">مراحل همکاری</a><a href="{% url 'support' %}">پنل پشتیبانی</a>
         </div>
       </details>
     </nav>

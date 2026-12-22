@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+{% load static management_ui %}
+{% block extrahead %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/bi.css' %}"><link rel="stylesheet" href="{% static 'css/finance.css' %}">{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<div class="board bi ledger">
+<header class="welcome"><div>کیوان ارتباطات عصر کاسپین<h1>مدیریت مالی</h1>عملکرد {{ days|digits }} روز اخیر · تومان</div>
+<div class="exports"><a href="{% url 'admin:keac_invoice_add' %}">＋ سند فروش</a><a href="{% url 'admin:keac_expense_add' %}">＋ هزینه</a><a href="{% url 'admin:keac_receipt_add' %}">＋ دریافت یا چک</a></div></header>
+<nav><div class="periods"><a href="?days=30" {% if days == 30 %}aria-current="page"{% endif %}>۳۰ روز</a><a href="?days=90" {% if days == 90 %}aria-current="page"{% endif %}>۹۰ روز</a><a href="?days=365" {% if days == 365 %}aria-current="page"{% endif %}>یک سال</a></div>
+{% if perms.keac.view_bi %}<a href="{% url 'bi' %}?days={{ days }}">گزارش و خروجی BI ←</a>{% endif %}</nav>
+{% include "admin/results.html" %}
+<div class="books">
+<section><h2>مطالبات باز تا امروز</h2><strong>{{ outstanding|money }}</strong> تومان · <b>معوق {{ late|money }}</b>
+{% for b,n in debts %}<a href="{% url 'admin:keac_receipt_add' %}?invoice={{ b.pk }}"><span>{{ b.customer }} · {{ b.number }}<small {% if b.due < today %}class="late"{% endif %}>سررسید {{ b.due|fin_date }} · ثبت وصول</small></span>{{ n|money }}</a>{% empty %}<p>فاکتور تسویه‌نشده‌ای وجود ندارد.</p>{% endfor %}</section>
+<section><h2>چک‌های باز و برگشتی</h2><a href="{% url 'admin:keac_receipt_changelist' %}">دفتر دریافتی‌ها ←</a>
+{% for c in cheques %}<a href="{% url 'admin:keac_receipt_change' c.pk %}"><span>{{ c.bank }} · {{ c.cheque }} · {% firstof c.invoice.customer c.contract.customer %}<small {% if c.due < today or c.state == 'returned' %}class="late"{% endif %}>{{ c.get_state_display }} · {{ c.due|fin_date }}</small></span>{{ c.amount|money }}</a>{% empty %}<p>چک باز ندارید.</p>{% endfor %}</section>
+<section><h2>آخرین اسناد فروش</h2><a href="{% url 'admin:keac_invoice_changelist' %}">همه اسناد و ویرایش پیش‌فاکتور ←</a>
+{% for b in recent %}<a href="{% url 'finance_document' b.pk %}"><span>{{ b.customer }} · {{ b.number }}<small>{{ b.issued|yesno:"قطعی,پیش‌فاکتور" }} · نمایش و چاپ</small></span>{{ b.total|money }}</a>{% empty %}<p>هنوز سندی ثبت نشده است.</p>{% endfor %}</section>
+<section><h2>آخرین هزینه‌های دوره</h2><a href="{% url 'admin:keac_expense_changelist' %}">دفتر هزینه‌ها ←</a>
+{% for e in expenses %}<a href="{% url 'admin:keac_expense_change' e.pk %}"><span>{{ e.title }}<small>{{ e.category }} · {{ e.date|fin_date }}</small></span>{{ e.amount|money }}</a>{% empty %}<p>در این بازه هزینه‌ای ثبت نشده است.</p>{% endfor %}</section>
+</div></div>{% endblock %}

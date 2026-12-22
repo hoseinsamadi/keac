@@ -1,0 +1,7 @@
+.ops .task strong{background:#fff2d4;color:#805008;padding:4px 12px;border-radius:18px;font-size:14px}
+.ops .task .red,.ops a.red{color:#ad302c;background:#ffede9;padding:8px 14px;border-radius:14px}
+.ops .rate{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(120deg,#d6f7f0,#fff 65%)}
+.rate strong{font-size:28px;color:#006d61}
+.report{max-width:740px;margin:24px auto;background:white;border-radius:20px;padding:24px}
+.report textarea{display:block;width:100%;margin-top:10px}
+.ops time{font-size:14px}

@@ -1,0 +1,89 @@
+{% load static management_ui %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>مرکز پشتیبانی کیوان | {% if ticket %}تیکت {{ ticket.pk }}{% elif create %}ثبت مشکل{% elif page %}درخواست‌ها{% else %}ورود{% endif %}</title>
+<link rel="stylesheet" href="{% static 'css/shell.css' %}?v=6">
+<link rel="stylesheet" href="{% static 'css/support.css' %}">
+</head>
+<body>
+<header><div class="k-wrap">{% include 'brand.html' %}
+<nav>{% if user.is_authenticated %}{% if user.is_staff %}<a href="{% url 'admin:index' %}">مدیریت</a>{% endif %}<a href="{% url 'support' %}">تیکت‌ها</a>
+<form method="post" action="{% url 'support_logout' %}">{% csrf_token %}<button class="exit">خروج</button></form>{% else %}<a href="{% url 'home' %}">بازگشت به سایت</a>{% endif %}</nav></div></header>
+<main class="k-wrap board">
+{% if denied %}
+<section class="box narrow"><h1>دسترسی پشتیبانی فعال نیست</h1><p>برای اتصال حساب خود به پرونده مشتری، با تیم کیوان تماس بگیرید.</p><a href="{% url 'contact' %}">تماس با شرکت</a></section>
+{% elif not user.is_authenticated %}
+<div class="login">
+  <div class="hero"><span>مرکز پشتیبانی کیوان</span><h1>پشتیبانی شبکه و<br>نظارت تصویری</h1><p>مشکل را ثبت کنید، پاسخ کارشناس را بخوانید و روند رسیدگی را تا رفع مشکل دنبال کنید.</p></div>
+  <section class="box"><h2>ورود به پنل پشتیبانی</h2>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button>ورود به پنل</button></form>
+  <p>برای دریافت حساب کاربری <a href="{% url 'contact' %}">با کیوان تماس بگیرید.</a></p></section>
+</div>
+{% elif create %}
+<section class="box narrow">
+<a href="{% url 'support' %}">بازگشت به تیکت‌ها</a>
+<h1>ثبت درخواست پشتیبانی</h1><p>{{ customer }}</p>
+<p class="hint">زمان شروع مشکل، تعداد تجهیزات درگیر و نشانه‌های اختلال را بنویسید. رمز عبور، نشانی شبکه یا تصاویر دوربین‌ها را ارسال نکنید.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>ثبت و دریافت شماره پیگیری</button></form>
+</section>
+{% elif ticket %}
+<a href="{% url 'support' %}">بازگشت به تیکت‌ها</a>
+<div class="layout">
+<section class="box">
+<div class="row"><b>تیکت {{ ticket.pk|digits }}</b><span class="badge {{ ticket.state }}">{{ ticket.get_state_display }}</span></div>
+<h1>{{ ticket.subject }}</h1>
+{% for event in events %}
+<article class="{% if event.staff %}expert{% endif %}">
+<div class="row"><b>{% if event.staff %}پشتیبانی کیوان{% else %}{{ ticket.customer }}{% endif %} · {% if event.author %}{{ event.author.get_full_name|default:event.author.username }}{% else %}کاربر سابق{% endif %}</b><time datetime="{{ event.created|date:'c' }}">{{ event.created }}</time></div>
+{{ event.body|linebreaks }}<small>{{ event.get_state_display }}</small>
+</article>
+{% endfor %}
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<button>{% if staff %}ثبت پاسخ و تغییرات{% elif ticket.state == 'closed' or ticket.state == 'solved' %}ارسال پاسخ و بازگشایی{% else %}ارسال پاسخ{% endif %}</button></form>
+</section>
+<aside class="box"><h2>جزئیات درخواست</h2>
+{% if ticket.equipment %}<p>{{ ticket.equipment }}</p>{% endif %}
+{% if ticket.contract %}<p>قرارداد {{ ticket.contract }}</p>
+{% for label,limit,actual,status in ticket.sla %}
+<div class="hint"><b>{{ label }} · {{ status }}</b><br>مهلت <time datetime="{{ limit|date:'c' }}">{{ limit }}</time>
+{% if actual %}<br>ثبت <time datetime="{{ actual|date:'c' }}">{{ actual }}</time>{% endif %}</div>
+{% endfor %}{% endif %}
+<dl><dt>مشتری</dt><dd>{{ ticket.customer }}</dd><dt>حوزه پشتیبانی</dt><dd>{{ ticket.get_category_display }}</dd><dt>محل</dt><dd>{{ ticket.location|default:"ثبت نشده" }}</dd><dt>اولویت</dt><dd>{{ ticket.get_priority_display }}</dd><dt>کارشناس</dt><dd>{% if ticket.agent %}{{ ticket.agent.get_full_name|default:ticket.agent.username }}{% else %}در انتظار ارجاع{% endif %}</dd></dl>
+{% if not staff and ticket.state != 'closed' %}<form method="post">{% csrf_token %}<button class="exit" name="action" value="close">بستن تیکت</button></form>{% endif %}
+{% if not staff %}
+{% if ticket.feedback %}<p class="hint">امتیاز شما {{ ticket.feedback.score|digits }} از ۵</p>
+{% elif ticket.state == 'solved' or ticket.state == 'closed' %}
+<form method="post">{% csrf_token %}<p>از رسیدگی به این درخواست چقدر راضی بودید؟</p>
+<select name="score" required aria-label="رضایت از پشتیبانی"><option value="">انتخاب امتیاز</option><option value="5">۵ · بسیار راضی</option><option value="4">۴ · راضی</option><option value="3">۳ · متوسط</option><option value="2">۲ · ناراضی</option><option value="1">۱ · بسیار ناراضی</option></select>
+<p><button name="action" value="rate">ثبت امتیاز</button></p></form>{% endif %}{% endif %}
+</aside></div>
+{% else %}
+<div class="hero row"><div><span>{{ customer|default:"مرکز پشتیبانی کیوان" }}</span>
+<h1>{% if dispatch %}مدیریت تیکت‌ها{% elif staff %}تیکت‌های ارجاع‌شده به من{% else %}درخواست‌های پشتیبانی{% endif %}</h1></div>
+{% if not staff %}<a class="cta" href="{% url 'ticket_new' %}">＋ ثبت تیکت جدید</a>{% elif dispatch %}<a class="cta" href="?unassigned=1">در انتظار ارجاع</a>{% endif %}</div>
+<div class="stats"><div>کل تیکت‌ها<b>{{ counts.total|digits }}</b></div><div>جدید و در حال بررسی<b>{{ counts.active|digits }}</b></div><div>منتظر پاسخ مشتری<b>{{ counts.waiting|digits }}</b></div><div>رفع‌شده و بسته<b>{{ counts.done|digits }}</b></div></div>
+<section class="box">
+{% if contracts or visits %}<details><summary>قراردادها و برنامه سرویس</summary>
+{% for c in contracts %}<p>{{ c }} · {{ c.status }} · پایان <time datetime="{{ c.end|date:'Y-m-d' }}">{{ c.end }}</time> · پاسخ {{ c.response|digits }} دقیقه · رفع {{ c.resolution|digits }} دقیقه</p>{% endfor %}
+{% for v in visits %}<p>{{ v.equipment }} · {{ v.task }} · <time datetime="{{ v.due|date:'Y-m-d' }}">{{ v.due }}</time></p>{% endfor %}</details>{% endif %}
+<form class="filters" method="get">
+{% if dispatch and request.GET.customer %}<input type="hidden" name="customer" value="{{ request.GET.customer }}">{% endif %}
+{% if dispatch and request.GET.unassigned %}<input type="hidden" name="unassigned" value="1">{% endif %}
+<input type="search" name="q" value="{{ query }}" placeholder="شماره، عنوان یا شعبه…" aria-label="جست‌وجوی تیکت">
+<select name="state" aria-label="وضعیت"><option value="">همه وضعیت‌ها</option>{% for k,v in states %}<option value="{{ k }}" {% if state == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<button>جست‌وجو</button><a href="{% url 'support' %}">نمایش همه</a></form>
+{% for t in page %}
+<a class="line" href="{% url 'ticket' t.pk %}"><div><b>‌{{ t.pk|digits }} · {{ t.subject }}</b><small>{{ t.customer }} · {{ t.get_category_display }} · {{ t.location }}</small></div>
+<strong class="{{ t.priority }}">{{ t.get_priority_display }}</strong><span class="badge {{ t.state }}">{{ t.get_state_display }}</span>
+<time datetime="{{ t.updated|date:'c' }}">{{ t.updated }}</time></a>
+{% empty %}<p class="empty">تیکتی برای نمایش وجود ندارد.</p>{% endfor %}
+{% if page.has_other_pages %}<nav>{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">قبلی</a>{% endif %}{{ page.number|digits }} از {{ page.paginator.num_pages|digits }}{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">بعدی</a>{% endif %}</nav>{% endif %}
+</section>
+{% endif %}
+</main>
+<script src="{% static 'js/management.js' %}" defer></script>
+</body></html>

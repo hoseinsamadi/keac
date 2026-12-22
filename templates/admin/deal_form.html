@@ -1,0 +1,6 @@
+{% extends 'admin/change_form.html' %}
+{% block object-tools-items %}
+{% if original.source_id and perms.keac.view_contactmessage %}<li><a href="{% url 'admin:keac_contactmessage_change' original.source_id %}">درخواست اولیه</a></li>{% endif %}
+{% if original and perms.keac.view_customer %}<li><a href="{% url 'admin:keac_customer_change' original.customer_id %}">پرونده مشتری</a></li>{% endif %}
+{{ block.super }}
+{% endblock %}

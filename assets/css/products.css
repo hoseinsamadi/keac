@@ -58,3 +58,34 @@ aside h2{font-size:clamp(21px,2vw,28px)}
 details[name] summary{font-size:18px}
 aside{flex-direction:column;text-align:center;padding:24px}
 }
+.shelf{background:linear-gradient(#eaf6f8,#f7fafc);padding:46px 0 76px}
+.shelf h1{font-size:clamp(36px,4vw,58px);margin:4px 0 28px}
+.collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.unit{display:flex;flex-direction:column;background:white;overflow:hidden;border:1px solid #dce9ec;border-radius:26px;padding:0;margin:0;box-shadow:0 16px 45px #04233b0b}
+.info{display:flex;flex:1;flex-direction:column;padding:clamp(20px,2.5vw,34px)}
+.info h2{margin-top:5px}
+.info p{margin:4px 0}
+.visual{display:grid;place-items:center;background:radial-gradient(circle,#ffffff85 28%,transparent 28.5% 37%,#ffffff80 37.3%,transparent 37.7%),linear-gradient(125deg,#c0f5e8,#e6faf8);height:clamp(245px,21vw,320px);font-size:32px;overflow:hidden}
+.visual img{width:100%;height:100%;min-height:0;object-fit:contain;padding:14px;filter:drop-shadow(0 10px 12px #083b4922)}
+.intro .visual{border-radius:28px;height:clamp(300px,34vw,460px)}
+.kazhvan .visual{background:radial-gradient(ellipse at 20% 80%,#b2c6ff,transparent 65%),linear-gradient(135deg,#d3ecff,#e9e6ff)}
+.kazhvan.intro{background:linear-gradient(120deg,#dbe6ff,#f6fbff)}
+.hr-preview{width:min(78%,370px);background:white;border-radius:16px;font-size:14px;box-shadow:0 16px 26px #33479a2b;overflow:hidden;transform:rotate(-3deg)}
+.hr-top,.hr-line,.hr-chart,.bars{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hr-top{background:#172c59;color:white;padding:8px 16px}
+.hr-top b{color:#71ede3;font-size:19px}
+.hr-chart{padding:12px 20px}
+.hr-chart>div:first-child{width:60%}
+.bars{height:52px;align-items:end;gap:5px}
+.bars i{background:#526bda;height:80%;flex:1;border-radius:5px 5px 0 0}
+.bars i:nth-child(even){height:52%;background:#42c3ac}
+.bars i:nth-child(3){height:98%}.bars i:last-child{height:68%}
+.ring{width:29%;max-width:72px;aspect-ratio:1;border-radius:50%;background:radial-gradient(white 48%,transparent 50%),conic-gradient(#526bda 68%,#42c3ac 68% 90%,#e7edfc 90%)}
+.hr-line{margin:0 14px 12px;background:#f3f6fd;padding:5px 10px;border-radius:8px;font-size:13px}
+.hr-line strong,.external{color:#00746c}
+.benefits{list-style:none;padding:0;margin:16px 0 22px}
+.benefits li{border:0;padding:4px 0;font-size:15px}
+.benefits li:before{content:"✓";color:#00796a;margin-left:9px;font-weight:bold}
+.info .actions{margin-top:auto}
+.intro h1{font-size:clamp(36px,5vw,70px)}
+@media(max-width:800px){.collection{grid-template-columns:100%}.shelf{padding:28px 0}.hr-preview{width:89%}.hr-top{font-size:12px}.actions{gap:12px}}

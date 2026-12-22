@@ -1,4 +1,4 @@
-{% load static %}
+{% load static management_ui %}
 <!doctype html>
 <html lang="fa" dir="rtl">
 
@@ -10,8 +10,14 @@
   <title>پروژه‌ها و مشتریان | کیوان ارتباطات عصر کاسپین</title>
   <meta name="description" content="سوابق پشتیبانی فنی کیوان در شهرداری‌های قزوین، تاکستان و شال و پروژه‌های شرکت در استان قزوین">
   <link rel="icon" href="{% static 'images/favicon.png' %}">
-  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=6">
   <link rel="stylesheet" href="{% static 'css/projects.css' %}">
+  <link rel="preload" href="{% static 'fonts/7-Vazir/Vazir.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:site_name" content="کیوان ارتباطات عصر کاسپین">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/keac-corporate.webp' %}">
+  <meta property="og:title" content="پروژه‌ها و مشتریان | کیوان ارتباطات عصر کاسپین">
+  <meta property="og:type" content="website">
 </head>
 <body>
 {% include 'site_nav.html' %}
@@ -26,21 +32,9 @@
           <a href="#qazvin">قزوین</a><a href="#takestan">تاکستان</a><a href="#shal">شال</a>
         </nav>
         <div class="records" aria-live="polite">
-          <article id="qazvin">
-            <h2>شهرداری قزوین</h2>
-            <strong>سامانهٔ کنترل ترافیک شهری</strong>
-            <p>در قزوین، پشتیبانی فنی دوربین‌های کنترل ترافیک و سرورهای این سامانه را بر عهده داشتیم.</p>
-          </article>
-          <article id="takestan">
-            <h2>شهرداری تاکستان</h2>
-            <strong>پشتیبانی فناوری اطلاعات</strong>
-            <p>در شهرستان تاکستان، با تیم شهرداری در زمینهٔ خدمات فنی و پشتیبانی فناوری اطلاعات همکاری کردیم.</p>
-          </article>
-          <article id="shal">
-            <h2>شهرداری شال</h2>
-            <strong>خدمات فنی و پشتیبانی</strong>
-            <p>در شهر شال از شهرستان بوئین‌زهرا، خدمات پشتیبانی فنی به شهرداری ارائه کردیم.</p>
-          </article>
+          <article id="qazvin"><h2>شهرداری قزوین</h2><strong>سامانهٔ کنترل ترافیک شهری</strong><p>در قزوین، پشتیبانی فنی دوربین‌های کنترل ترافیک و سرورهای این سامانه را بر عهده داشتیم.</p></article>
+          <article id="takestan"><h2>شهرداری تاکستان</h2><strong>پشتیبانی فناوری اطلاعات</strong><p>در شهرستان تاکستان، با تیم شهرداری در زمینهٔ خدمات فنی و پشتیبانی فناوری اطلاعات همکاری کردیم.</p></article>
+          <article id="shal"><h2>شهرداری شال</h2><strong>خدمات فنی و پشتیبانی</strong><p>در شهر شال از شهرستان بوئین‌زهرا، خدمات پشتیبانی فنی به شهرداری ارائه کردیم.</p></article>
         </div>
       </div>
       <figure>
@@ -72,7 +66,7 @@
   </div>
 </main>
 {% include 'site_footer.html' %}
-<script src="{% static 'js/keac.js' %}?v=4" defer></script>
+<script src="{% static 'js/keac.js' %}?v=6" defer></script>
 <script src="{% static 'js/projects.js' %}" defer></script>
 </body>
 </html>

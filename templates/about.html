@@ -13,8 +13,12 @@
   <meta property="og:description" content="تاریخچه، مجوز ICT، تیم مدیریت و ارزش‌های کیوان در قزوین">
   <meta name="description" content="با تاریخچه، مجوز ICT، تیم مدیریت و ارزش‌های کیوان ارتباطات عصر کاسپین در قزوین آشنا شوید.">
   <link rel="icon" href="{% static 'images/favicon.png' %}">
-  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=6">
   <link rel="stylesheet" href="{% static 'css/about.css' %}">
+  <link rel="preload" href="{% static 'fonts/7-Vazir/Vazir.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:site_name" content="کیوان ارتباطات عصر کاسپین">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/keac-corporate.webp' %}">
 </head>
 <body>
 {% include 'site_nav.html' %}
@@ -51,7 +55,7 @@
       <li><h3>تجربهٔ فنی پیش از تأسیس</h3><p>پیش از شکل‌گیری کیوان، اعضای تیم در طراحی، اجرا و نگهداری شبکه‌های سازمانی و سامانه‌های نظارت تصویری تجربه کسب کردند.</p></li>
       <li><h3>۱۳۹۹  ·  تأسیس در قزوین</h3><p>با تأسیس کیوان ارتباطات عصر کاسپین، خدمات زیرساخت و پشتیبانی تیم در قالب یک شرکت ادامه پیدا کرد.</p></li>
       <li><h3>همکاری با شهرداری‌های استان</h3><p>پشتیبانی دوربین‌ها و سرورهای کنترل ترافیک شهرداری قزوین و همکاری فنی با شهرداری‌های تاکستان و شال بخشی از سوابق ماست.</p><a href="{% url 'projects' %}">مشاهدهٔ نقشهٔ پروژه‌ها ←</a></li>
-      <li><h3>امروز  ·  داده، نرم‌افزار و هوش مصنوعی</h3><p>در کنار خدمات شبکه، روی هوش تجاری و کاربردهای هوش مصنوعی کار می‌کنیم. پلتفرم سیمرغ سلامت محصول تیم ما در حوزهٔ سلامت دیجیتال است.</p><a href="{% url 'products' %}">معرفی سیمرغ سلامت ←</a></li>
+      <li><h3>امروز  ·  داده، نرم‌افزار و هوش مصنوعی</h3><p>در کنار خدمات شبکه، روی هوش تجاری و کاربردهای هوش مصنوعی کار می‌کنیم. پلتفرم سیمرغ سلامت محصول تیم ما در حوزهٔ سلامت دیجیتال است.</p>{% if simorgh_product %}<a href="{{ simorgh_product.get_absolute_url }}">معرفی سیمرغ سلامت ←</a>{% else %}<a href="{% url 'products' %}">معرفی محصولات</a>{% endif %}</li>
     </ol>
   </section>
   <section id="credentials" class="credentials block">
@@ -65,7 +69,7 @@
           <span class="document-kind">{{ doc.get_kind_display }}</span>
           <h3>{{ doc.title }}</h3>
           {% if doc.summary %}<p>{{ doc.summary|linebreaksbr }}</p>{% endif %}
-          <a class="document-link" href="{{ doc.file.url }}" target="_blank" rel="noopener noreferrer">مشاهدهٔ سند ↗</a>
+          <a class="document-link" href="{{ doc.file.url }}" target="_blank" rel="noopener noreferrer">دانلود سند</a>
         </article>
         {% endfor %}
       </div>
@@ -96,6 +100,6 @@
   </section>
 </main>
 {% include 'site_footer.html' %}
-<script src="{% static 'js/keac.js' %}?v=4" defer></script>
+<script src="{% static 'js/keac.js' %}?v=6" defer></script>
 </body>
 </html>

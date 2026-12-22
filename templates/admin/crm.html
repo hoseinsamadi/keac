@@ -1,0 +1,57 @@
+{% extends "admin/base_site.html" %}
+{% load static management_ui %}
+{% block extrahead %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/crm.css' %}">{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<div class="board crm">
+  <header class="welcome">
+    <div><span>مرکز فروش کیوان</span><h1>مشتریان و فرصت‌های فروش</h1></div>
+    <time data-today></time>
+  </header>
+  <nav class="shortcuts">{% if perms.keac.view_contract and perms.keac.view_equipment and perms.keac.view_maintenance %}<a href="{% url 'operations' %}">قراردادها و سرویس</a>{% endif %}{% if perms.keac.dispatch_ticket or perms.keac.handle_ticket %}<a href="{% url 'support' %}">پنل پشتیبانی</a>{% endif %}
+    <a href="{% url 'admin:keac_customer_changelist' %}">مشتریان ({{ customers|digits }})</a>
+    <a href="{% url 'admin:keac_deal_changelist' %}">فرصت‌ها</a>
+    {% if perms.keac.view_negotiation or perms.keac.change_negotiation %}<a href="{% url 'admin:keac_negotiation_changelist' %}">مذاکرات</a>{% endif %}
+    {% if perms.keac.add_customer %}<a href="{% url 'admin:keac_customer_add' %}">＋ مشتری</a>{% endif %}
+    {% if perms.keac.add_deal %}<a class="primary" href="{% url 'admin:keac_deal_add' %}">＋ فرصت جدید</a>{% endif %}
+  </nav>
+  <div class="line"><h2>روند فروش</h2><div class="switch"><a href="{% url 'crm' %}" {% if not mine %}aria-current="page"{% endif %}>کل تیم</a><a href="?mine=1" {% if mine %}aria-current="page"{% endif %}>فرصت‌های من</a></div></div>
+  <div class="totals">
+    <div>فرصت باز<strong>{{ active|digits }}</strong></div>
+    <div>ارزش فرصت‌های باز (تومان)<strong>{{ value|digits }}</strong></div>
+    <div>پیگیری عقب‌افتاده<strong>{{ overdue|digits }}</strong></div>
+  </div>
+  <div class="pipeline">
+    {% for col in columns %}
+    <section class="{{ col.key }}">
+      <a class="line" href="{% url 'admin:keac_deal_changelist' %}?stage__exact={{ col.key }}{% if mine %}&amp;owner__id__exact={{ user.pk }}{% endif %}"><b>{{ col.title }}</b><strong>{{ col.count|digits }}</strong></a>
+      {% for deal in col.items %}
+      <a class="deal" href="{% url 'admin:keac_deal_change' deal.pk %}"><b>{{ deal.customer }}</b><span>{{ deal.title }}</span>
+        {% if deal.amount != None %}<small>{{ deal.amount|digits }} تومان</small>{% endif %}
+        <span>{{ deal.owner.get_full_name|default:deal.owner.username|default:"بدون مسئول" }}</span>
+      </a>
+      {% empty %}<p>فرصتی در این مرحله نیست.</p>{% endfor %}
+      {% if col.count > 5 %}<small>برای همه موارد، عنوان مرحله را انتخاب کنید.</small>{% endif %}
+    </section>
+    {% endfor %}
+  </div>
+  <div class="work">
+    <section><div class="line"><h2>برنامه پیگیری</h2><a href="{% url 'admin:keac_deal_changelist' %}">همه فرصت‌ها</a></div>
+      {% for deal in agenda %}
+      <a class="task" href="{% url 'admin:keac_deal_change' deal.pk %}"><div><b>{{ deal.customer }}</b><span>{{ deal.next_action|default:deal.title }}</span></div>
+        <time class="{% if deal.due < now %}late{% elif deal.due < tomorrow %}today{% endif %}" datetime="{{ deal.due|date:'c' }}">{{ deal.due }}</time></a>
+      {% empty %}<p>برای فرصت‌های باز هنوز موعدی ثبت نشده است.</p>{% endfor %}
+    </section>
+    {% if perms.keac.view_contactmessage or perms.keac.change_contactmessage %}
+    <section><div class="line"><h2>درخواست‌های بدون فرصت</h2><a href="{% url 'admin:keac_contactmessage_changelist' %}">همه درخواست‌ها</a></div>
+      {% for entry in requests %}
+      <div class="task"><a href="{% url 'admin:keac_contactmessage_change' entry.pk %}"><b>{{ entry.name }}</b><span>{{ entry.get_service_display }}</span></a>
+        {% if perms.keac.change_contactmessage and perms.keac.add_deal %}<a href="{% url 'crm_convert' entry.pk %}">ایجاد فرصت</a>{% endif %}</div>
+      {% empty %}<p>درخواست باز و تبدیل‌نشده‌ای وجود ندارد.</p>{% endfor %}
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

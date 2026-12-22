@@ -1,0 +1,47 @@
+{% extends "admin/base_site.html" %}
+{% load management_ui %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+{% overview as board %}
+<div class="board">
+  <div class="welcome">
+    <div><span>کیوان ارتباطات عصر کاسپین</span><h1>پیشخوان مدیریت</h1></div>
+    <time data-today></time>
+  </div>
+  <div class="metrics">
+    {% for card in board.cards %}
+      <a href="{{ card.url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ card.icon }}"/></svg>
+        <span>{{ card.title }}</span><strong>{{ card.total|digits }}</strong>
+        <small>{{ card.subset|digits }} {{ card.label }}</small>
+      </a>
+    {% endfor %}
+  </div>
+  <div class="columns">
+    <nav aria-label="مدیریت بخش‌ها">
+      {% for app in app_list %}
+        <h2>{% if app.app_label == 'auth' %}کاربران و دسترسی‌ها{% else %}{{ app.name }}{% endif %}</h2>
+        {% for m in app.models %}
+          <div class="entry">{% if m.admin_url %}<a href="{{ m.admin_url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}
+          {% if m.add_url %}<a class="new" href="{{ m.add_url }}" aria-label="افزودن به {{ m.name }}">＋ افزودن</a>{% endif %}</div>
+        {% endfor %}
+      {% empty %}<p>برای حساب شما دسترسی مدیریتی تعیین نشده است.</p>{% endfor %}
+    </nav>
+    {% if board.inbox %}
+    <section>
+      <div class="inbox"><h2>آخرین درخواست‌های مشاوره</h2><a href="{{ board.inbox }}">همه درخواست‌ها</a></div>
+      {% for item in board.latest %}
+        <a class="ticket" href="{% url 'admin:keac_contactmessage_change' item.pk %}">
+          <div><b>{{ item.name }}</b><span>{{ item.get_service_display }}</span></div>
+          <time datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:"Y/m/d H:i"|digits }}</time>
+          <small class="{{ item.stage }}">{{ item.get_stage_display }}</small>
+        </a>
+      {% empty %}
+        <div class="empty"><strong>هنوز درخواستی ثبت نشده است</strong><p>پیام‌های فرم مشاوره پس از ثبت در این بخش نمایش داده می‌شوند.</p><a href="{% url 'contact' %}">مشاهده فرم مشاوره</a></div>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

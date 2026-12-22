@@ -13,7 +13,24 @@
   <link rel="icon" href="{% static 'images/favicon.png' %}">
   <link rel="stylesheet" href="{% static 'css/home.css' %}">
   <link rel="preload" as="image" href="{% static 'images/keac-infrastructure.webp' %}">
-  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=6">
+  <link rel="preload" href="{% static 'fonts/7-Vazir/Vazir.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:site_name" content="کیوان ارتباطات عصر کاسپین">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/keac-corporate.webp' %}">
+  <meta property="og:title" content="کیوان ارتباطات عصر کاسپین | از زیرساخت تا هوشمندسازی">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "کیوان ارتباطات عصر کاسپین",
+    "alternateName": "KEAC",
+    "url": "{{ request.scheme }}://{{ request.get_host }}/",
+    "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/keac-logo-transparent.webp' %}",
+    "address": {"@type": "PostalAddress", "addressLocality": "قزوین", "addressCountry": "IR"}
+  }
+  </script>
 </head>
 <body id="home">
   {% include 'site_nav.html' %}
@@ -45,7 +62,7 @@
         </div>
         <div id="simorgh"><div class="label">محصول کیوان</div><h2>پلتفرم سیمرغ سلامت</h2>
           <p>سیمرغ سلامت را برای مدیریت اطلاعات سلامت فرد و خانواده طراحی کرده‌ایم. هدف ما این است که اطلاعات پراکنده سلامت در یک پرونده یکپارچه در دسترس افراد باشد.</p>
-          <a href="{% url 'products' %}">آشنایی با سیمرغ سلامت</a>
+          {% if simorgh_product %}<a href="{{ simorgh_product.get_absolute_url }}">آشنایی با سیمرغ سلامت</a>{% else %}<a href="{% url 'products' %}">معرفی محصولات</a>{% endif %}
         </div>
       </div>
     </section>
@@ -64,6 +81,6 @@
     </div></section>
   </main>
   {% include 'site_footer.html' %}
-  <script src="{% static 'js/keac.js' %}?v=4"></script>
+  <script src="{% static 'js/keac.js' %}?v=6"></script>
 </body>
 </html>

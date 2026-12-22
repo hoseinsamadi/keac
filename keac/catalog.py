@@ -68,4 +68,5 @@ SERVICES = {
 
 
 def service_catalog(request):
-    return {"catalog": SERVICES}
+    from .models import Product
+    return {"catalog": SERVICES, "simorgh_product": lambda: Product.objects.filter(slug="simorgh", published=True).first()}

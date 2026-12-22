@@ -1,0 +1,12 @@
+{% load static %}
+<div class="visual">
+{% if row.image %}<img src="{{ row.image.url }}" alt="{{ row.title }}">
+{% elif row.slug == 'simorgh' %}<img src="{% static 'images/simorgh-mascot-logo.webp' %}" alt="سیمرغ سلامت">
+{% elif row.slug == 'kazhvan' %}
+<div class="hr-preview" aria-hidden="true">
+  <div class="hr-top"><b>کژوان</b><span>گزارش حضور کارکنان</span></div>
+  <div class="hr-chart"><div><small>حضور هفتگی</small><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="ring"></div></div>
+  <div class="hr-line"><span>درخواست مرخصی</span><strong>تأیید شد</strong></div>
+</div>
+{% else %}<strong>{{ row.title }}</strong>{% endif %}
+</div>

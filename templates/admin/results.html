@@ -1,0 +1,6 @@
+{% load management_ui %}
+<div class="kpis">
+<section>فاکتورهای قطعی<strong>{{ billed|money }}</strong></section>
+<section>هزینه‌ها<strong>{{ cost|money }}</strong></section>
+<section>{% if profit < 0 %}زیان{% else %}سود{% endif %} دوره<strong dir="ltr">{{ profit|money }}</strong></section>
+</div>

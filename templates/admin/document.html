@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% load static management_ui %}
+{% block extrahead %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/finance.css' %}">{% endblock %}
+{% block nav-sidebar %}{% endblock %}{% block nav-breadcrumbs %}{% endblock %}{% block content_title %}{% endblock %}
+{% block content %}
+<article class="paper">
+<button type="button" id="print-document">چاپ یا ذخیره PDF</button>
+<script defer src="{% static 'js/document.js' %}"></script>
+<h1>{{ bill.issued|yesno:"فاکتور فروش,پیش‌فاکتور" }} · {{ bill.number }}</h1>
+<p>فروشنده · کیوان ارتباطات عصر کاسپین</p>
+<p>خریدار · {{ bill.customer }} {% if bill.contract %} | قرارداد {{ bill.contract.number }}{% endif %}</p>
+<p>تاریخ {{ bill.date|fin_date }} | سررسید {{ bill.due|fin_date }} | مبالغ به تومان</p>
+<table><thead><tr><th>شرح</th><th>تعداد</th><th>فی واحد</th><th>جمع</th></tr></thead>
+<tbody>{% for i in bill.items.all %}<tr><td>{{ i.title }}</td><td>{{ i.quantity|digits }}</td><td>{{ i.price|money }}</td><td>{{ i.total|money }}</td></tr>{% endfor %}</tbody></table>
+<h2>جمع کل {{ bill.total|money }} تومان</h2>
+{% if bill.issued and perms.keac.view_receipt %}<p>مانده {{ bill.balance|money }} تومان</p>{% endif %}
+{{ bill.note|linebreaks }}<footer>امضای فروشنده <span>امضای خریدار</span></footer>
+</article>{% endblock %}

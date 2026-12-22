@@ -5,13 +5,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,follow">
+  <meta name="robots" content="index,follow">
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
   <title>تماس با ما و درخواست مشاوره | کیوان ارتباطات عصر کاسپین</title>
   <meta name="description" content="نشانی شرکت کیوان در قزوین و درخواست مشاوره برای شبکه، نظارت تصویری، هوش تجاری، هوش مصنوعی، نرم‌افزار و سیمرغ سلامت">
   <link rel="icon" href="{% static 'images/favicon.png' %}">
-  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=6">
   <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+  <link rel="preload" href="{% static 'fonts/7-Vazir/Vazir.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:site_name" content="کیوان ارتباطات عصر کاسپین">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/keac-corporate.webp' %}">
+  <meta property="og:title" content="تماس با ما و درخواست مشاوره | کیوان ارتباطات عصر کاسپین">
+  <meta property="og:type" content="website">
 </head>
 <body>
 {% include 'site_nav.html' %}
@@ -75,7 +81,7 @@
 </main>
 {% include 'site_footer.html' %}
 {{ briefs|json_script:"briefs" }}
-<script src="{% static 'js/keac.js' %}?v=4" defer></script>
+<script src="{% static 'js/keac.js' %}?v=6" defer></script>
 <script src="{% static 'js/contact.js' %}" defer></script>
 </body>
 </html>

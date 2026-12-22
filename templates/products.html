@@ -7,78 +7,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
-  <title>محصولات کیوان | پلتفرم سیمرغ سلامت</title>
-  <meta name="description" content="با سیمرغ سلامت، محصول کیوان برای یکپارچه‌سازی سوابق سلامت و همراهی با کارشناس تغذیه و ورزش آشنا شوید.">
+  <title>{% if item %}{{ item.title }} | {% endif %}محصولات کیوان</title>
+  <meta name="description" content="{% if item %}{{ item.description|truncatechars:165 }}{% else %}امکانات و معرفی محصولات نرم‌افزاری کیوان در حوزه سلامت و مدیریت منابع انسانی{% endif %}">
   <link rel="icon" href="{% static 'images/favicon.png' %}">
-  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=4">
-  <link rel="stylesheet" href="{% static 'css/products.css' %}">
+  <link rel="stylesheet" href="{% static 'css/shell.css' %}?v=6">
+  <link rel="stylesheet" href="{% static 'css/products.css' %}?v=2">
+  <link rel="preload" href="{% static 'fonts/7-Vazir/Vazir.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:site_name" content="کیوان ارتباطات عصر کاسپین">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% if item.image %}{{ item.image.url }}{% else %}{% static 'images/keac-corporate.webp' %}{% endif %}">
+  <meta property="og:title" content="{% if item %}{{ item.title }} | {% endif %}محصولات کیوان">
+  <meta property="og:type" content="website">
 </head>
 <body>
 {% include 'site_nav.html' %}
 <main>
-  <section class="intro" id="simorgh">
+{% if item %}
+  <section class="intro {{ item.slug|default:'' }}">
     <div class="k-wrap duo">
       <div>
-        <div class="over">محصولات کیوان <i></i> سلامت دیجیتال</div>
-        <h1>سیمرغ <em>سلامت</em></h1>
-        <h2>از پروندهٔ سلامت تا برنامهٔ روزانه</h2>
-        <p>سیمرغ سوابق سلامت شما را در یک پرونده کنار هم می‌گذارد تا بتوانید با کمک کارشناس، برنامهٔ تغذیه یا ورزش خود را متناسب با زندگی روزمره‌تان تنظیم کنید.</p>
-        <div class="actions">
-          <a class="cta" href="{% url 'contact' %}?product=simorgh#request">درخواست معرفی سیمرغ ←</a>
-          <a href="#explore">آشنایی با امکانات ↓</a>
-        </div>
+        <a class="over" href="{% url 'products' %}">همه محصولات</a>
+        <h1>{{ item.title }}</h1>
+        <h2>{{ item.tagline }}</h2>
+        {{ item.description|linebreaks }}
+        {% include 'product_options.html' with row=item detail=True %}
       </div>
-      <div class="portrait">
-        <img src="{% static 'images/simorgh-mascot-logo.webp' %}" alt="نشان سیمرغ سلامت" fetchpriority="high">
-      </div>
+      {% include 'product_visual.html' with row=item %}
     </div>
   </section>
-  <section class="k-wrap explore" id="explore">
-    <div class="over">حوزه‌های فعالیت سیمرغ</div>
-    <h2>سیمرغ چطور همراه شماست؟</h2>
-    <div class="showcase">
-      <div class="options">
-        <details name="topic" open>
-          <summary>تغذیه و برنامهٔ غذایی</summary>
-          <p>اگر اجرای بخشی از برنامهٔ غذایی برایتان دشوار است، می‌توانید تجربه‌تان را با کارشناس در میان بگذارید تا در بازبینی برنامه لحاظ شود.</p>
-          <img src="{% static 'images/simorgh-nutrition.webp' %}" alt="سیمرغ در نقش همراه تغذیه" loading="lazy">
-        </details>
-        <details name="topic">
-          <summary>ورزش و فعالیت بدنی</summary>
-          <p>هدفتان و زمانی را که در هفته برای تمرین دارید با کارشناس مطرح کنید و دربارهٔ اجرای برنامهٔ ورزشی سؤال بپرسید.</p>
-          <img src="{% static 'images/simorgh-athlete.webp' %}" alt="سیمرغ در نقش همراه ورزش" loading="lazy">
-        </details>
-        <details name="topic">
-          <summary>سلامت روان و خودمراقبتی</summary>
-          <p>در مجلهٔ سیمرغ، مطالب فارسی دربارهٔ سلامت روان و مراقبت از خود را بخوانید و با راه‌های توجه به حال روزانه‌تان آشنا شوید.</p>
-          <img src="{% static 'images/simorgh-wellness.webp' %}" alt="سیمرغ در حال استراحت" loading="lazy">
-        </details>
-      </div>
-    </div>
-  </section>
-  <section class="journey">
+  {% if item.slug == 'simorgh' %}{% include 'simorgh_features.html' %}{% endif %}
+{% else %}
+  <section class="shelf">
     <div class="k-wrap">
-      <div class="over">نسخهٔ آزمایشی</div>
-      <h2>مسیر دریافت برنامه در سیمرغ</h2>
-      <ol>
-        <li><h3>تشکیل پرونده</h3><p>سوابق سلامت و هدف خود را ثبت می‌کنید تا هنگام شروع هر دوره به آن‌ها دسترسی داشته باشید.</p></li>
-        <li><h3>ارتباط با کارشناس</h3><p>برای تغذیه یا ورزش درخواست می‌دهید و دربارهٔ نیازها و محدودیت‌های خود با کارشناس گفت‌وگو می‌کنید.</p></li>
-        <li><h3>پیگیری برنامه</h3><p>برنامه را دریافت می‌کنید و دربارهٔ پیشرفت یا موانع اجرای آن به کارشناس بازخورد می‌دهید.</p></li>
-      </ol>
-      <p>پروندهٔ شخصی و ارتباط با کارشناس فعلاً در نسخهٔ آزمایشی در دسترس‌اند.</p>
+      <div class="over">راهکارهای نرم‌افزاری</div>
+      <h1>محصولات <em>کیوان</em></h1>
+      <div class="collection">
+        {% for row in products %}
+        <article class="unit {{ row.slug|default:'' }}">
+          <a href="{{ row.get_absolute_url }}" aria-label="معرفی {{ row.title }}">{% include 'product_visual.html' %}</a>
+          <div class="info">
+            <div class="over">{{ row.tagline }}</div>
+            <h2><a href="{{ row.get_absolute_url }}">{{ row.title }}</a></h2>
+            <p>{{ row.description|truncatechars:155 }}</p>
+            {% include 'product_options.html' %}
+          </div>
+        </article>
+        {% empty %}<p>هنوز محصولی برای نمایش منتشر نشده است.</p>{% endfor %}
+      </div>
     </div>
   </section>
-  <div class="k-wrap catalog">
-    {% if products %}
-      <h2>کاتالوگ محصولات شرکت</h2>
-      {% for product in products %}
-        <article><h3>{{ product.title }}</h3>{{ product.description|linebreaks }}<a href="{% url 'contact' %}#request">استعلام محصول ←</a></article>
-      {% endfor %}
-    {% endif %}
-    <aside><h2>می‌خواهید سیمرغ را از نزدیک ببینید؟</h2><a class="cta" href="{% url 'contact' %}?product=simorgh#request">گفت‌وگو با تیم کیوان ←</a></aside>
-  </div>
+{% endif %}
 </main>
 {% include 'site_footer.html' %}
-<script src="{% static 'js/keac.js' %}?v=4" defer></script>
+<script src="{% static 'js/keac.js' %}?v=6" defer></script>
 </body>
 </html>

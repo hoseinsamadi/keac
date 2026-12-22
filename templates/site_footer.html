@@ -6,6 +6,7 @@
         <span class="k-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>قزوین، ایران</span>
       </div>
       <nav aria-label="شرکت"><strong>کیوان</strong>
+        <a href="{% url 'magazine' %}">مجله و اخبار</a>
         <a href="{% url 'about' %}">درباره شرکت</a>
         <a href="{% url 'team' %}">اعضای شرکت</a>
         <a href="{% url 'projects' %}">پروژه‌ها و مشتریان</a>
@@ -13,9 +14,9 @@
       <nav aria-label="خدمات و محصولات"><strong>راهکارها</strong>
         <a href="{% url 'services' %}">خدمات تخصصی</a>
         <a href="{% url 'products' %}">محصولات</a>
-        <a href="{% url 'products' %}">سیمرغ سلامت</a>
+        {% if simorgh_product %}<a href="{{ simorgh_product.get_absolute_url }}">سیمرغ سلامت</a>{% else %}<a href="{% url 'products' %}">معرفی محصولات</a>{% endif %}
       </nav>
-      <nav aria-label="ارتباط"><strong>ارتباط با ما</strong>
+      <nav aria-label="ارتباط"><strong>ارتباط با ما</strong><a href="{% url 'support' %}">پنل پشتیبانی</a>
         <a href="{% url 'home' %}#process">مراحل همکاری</a>
         <a href="{% url 'contact' %}">نشانی و ارسال پیام</a>
       </nav>

@@ -1,0 +1,7 @@
+{% extends 'admin/change_form.html' %}
+{% block object-tools-items %}
+{% if original and perms.keac.change_contactmessage and perms.keac.add_deal and perms.keac.view_customer and perms.keac.view_deal %}
+<li><a href="{% url 'crm_convert' original.pk %}">{% if original.deal %}مشاهده فرصت فروش{% else %}تبدیل به فرصت فروش{% endif %}</a></li>
+{% endif %}
+{{ block.super }}
+{% endblock %}

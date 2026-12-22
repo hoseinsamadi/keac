@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+{% load static management_ui %}
+{% block extrahead %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/crm.css' %}"><link rel="stylesheet" href="{% static 'css/operations.css' %}">{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block content %}
+<div class="board crm ops">
+<header class="welcome"><div><span>{{ customer|default:"مرکز خدمات کیوان" }}</span><h1>{{ title }}</h1></div><time data-today></time></header>
+{% if form %}
+<section class="report"><h2>{{ plan }}</h2><p>موعد سرویس <time datetime="{{ plan.due|date:'Y-m-d' }}">{{ plan.due }}</time> · دوره {{ plan.interval|digits }} روز</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<input type="submit" value="ثبت گزارش و تنظیم نوبت بعدی"></form></section>
+{% else %}
+<nav class="shortcuts">
+<a href="{% url 'admin:keac_contract_changelist' %}{% if customer %}?customer__id__exact={{ customer.pk }}{% endif %}">قراردادها</a>
+<a href="{% url 'admin:keac_equipment_changelist' %}{% if customer %}?customer__id__exact={{ customer.pk }}{% endif %}">شناسنامه تجهیزات</a>
+<a href="{% url 'admin:keac_maintenance_changelist' %}{% if customer %}?equipment__customer__id__exact={{ customer.pk }}{% endif %}">تقویم سرویس</a>
+{% if perms.keac.view_servicelog %}<a href="{% url 'admin:keac_servicelog_changelist' %}">گزارش عملیات</a>{% endif %}
+{% if customer %}<a href="{% url 'operations' %}">همه مشتریان</a>{% endif %}
+{% if perms.keac.add_contract %}<a class="primary" href="{% url 'admin:keac_contract_add' %}{% if customer %}?customer={{ customer.pk }}{% endif %}">＋ قرارداد جدید</a>{% endif %}
+</nav>
+<div class="totals"><div>قرارداد فعال<strong>{{ active|digits }}</strong></div><div>تجهیزات ثبت‌شده<strong>{{ asset_count|digits }}</strong></div><div>سرویس عقب‌افتاده<strong>{{ late|digits }}</strong></div></div>
+<div class="work">
+<section><h2>هشدار تمدید قراردادها</h2>
+{% for c in alerts %}<a class="task" href="{% url 'admin:keac_contract_change' c.pk %}"><div><b>{{ c.customer }} · {{ c.number }}</b><span>{{ c.title }}</span><time datetime="{{ c.end|date:'Y-m-d' }}">{{ c.end }}</time></div>
+<strong class="{% if c.days < 0 %}red{% endif %}">{% if c.days < 0 %}منقضی{% elif c.days == 0 %}پایان امروز{% else %}{{ c.days|digits }} روز مانده{% endif %}</strong></a>
+{% empty %}<p>قراردادی در محدوده هشدار نیست.</p>{% endfor %}</section>
+<section><h2>سرویس‌های معوق و ۳۰ روز آینده</h2>
+{% for v in plans %}<div class="task"><a href="{% url 'admin:keac_maintenance_change' v.pk %}"><b>{{ v.task }} · {{ v.equipment.code }}</b><span>{{ v.equipment.customer }} · {{ v.agent|default:"بدون مسئول" }}</span><time class="{% if v.due < today %}late{% endif %}" datetime="{{ v.due|date:'Y-m-d' }}">{{ v.due }}</time></a>
+{% if perms.keac.change_maintenance and perms.keac.add_servicelog %}<a href="{% url 'complete_service' v.pk %}">ثبت انجام سرویس</a>{% endif %}</div>
+{% empty %}<p>در این بازه سرویسی در برنامه نیست.</p>{% endfor %}</section>
+</div>
+{% if results %}
+<h2>عملکرد سطح خدمت (SLA)</h2>
+<div class="work">
+{% for result in results %}<section class="rate"><div><h2>{{ result.title }}</h2><p>{{ result.ok|digits }} به‌موقع · {{ result.late|digits }} تأخیر</p></div>
+<strong>{% if result.rate != None %}{{ result.rate|digits }}٪{% else %}بدون داده{% endif %}</strong></section>{% endfor %}
+</div>
+<p>محاسبه از ثبت تیکت به‌صورت شبانه‌روزی است. درصد هر شاخص از مجموع موارد انجام‌شده و سررسیدگذشته محاسبه می‌شود. تیکت بسته بدون ثبت آن رویداد در محاسبه نمی‌آید.</p>
+{% for t in breaches %}<a class="task red" href="{% url 'ticket' t.pk %}">{{ t.customer }} · {{ t.subject }} · عبور از مهلت</a>{% endfor %}
+{% endif %}
+{% endif %}
+</div>
+{% endblock %}

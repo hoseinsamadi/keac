@@ -1,0 +1,11 @@
+<ul class="benefits">
+  {% for feature in row.feature_list %}{% if detail or forloop.counter <= 3 %}<li>{{ feature }}</li>{% endif %}{% endfor %}
+</ul>
+<div class="actions">
+  {% if detail %}
+    <a class="cta" href="{% url 'contact' %}?{% if row.slug == 'simorgh' %}product=simorgh{% else %}product_id={{ row.pk }}{% endif %}#request">درخواست معرفی</a>
+  {% else %}
+    <a class="cta" href="{{ row.get_absolute_url }}">معرفی محصول ←</a>
+  {% endif %}
+  {% if row.website %}<a class="external" href="{{ row.website }}" target="_blank" rel="noopener noreferrer">وب‌سایت محصول ↗</a>{% endif %}
+</div>

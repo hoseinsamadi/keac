@@ -1,0 +1,25 @@
+.crm{overflow-wrap:anywhere}
+.crm .welcome{padding-bottom:26px}
+.crm .line,.shortcuts,.switch,.task{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.crm .shortcuts{justify-content:flex-start;margin:18px 0 30px}
+.crm .shortcuts a,.switch a{padding:8px 15px;background:#fff;border-radius:12px;font-weight:bold}
+.crm .shortcuts .primary,.switch a[aria-current]{background:#006f64;color:white}
+.totals,.pipeline,.work{display:grid;gap:14px;margin:18px 0 26px}
+.totals{grid-template-columns:1fr 1.4fr 1fr}
+.totals div,.work section,.pipeline section{padding:18px;background:white;border:1px solid #dce6ed;border-radius:18px;min-width:0}
+.totals strong{display:block;color:#0a2b46;font-size:28px}
+.totals div:last-child strong,.task .late{color:#bb362b}
+.pipeline{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pipeline section{padding:13px;border-top:4px solid #4082bd;background:#e8eff6}
+.pipeline .talk{border-top-color:#7569cb}.pipeline .offer{border-top-color:#cd8b22}.pipeline .won{border-top-color:#04967d}.pipeline .lost{border-top-color:#bf6470}
+.pipeline .line{color:#15334d}
+.pipeline strong{background:white;border-radius:8px;padding:1px 9px}
+.pipeline .deal{display:block;background:white;border-radius:12px;margin-top:12px;padding:12px;box-shadow:0 3px 6px #09264008}
+.crm .deal:hover,.crm .task:hover{background:#effffb}
+.crm .deal span,.task span,.crm p{display:block;color:#50657b;font-size:14px}
+.crm .deal b,.task b{color:#0b304a}
+.work{grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr))}
+.task{border-top:1px solid #e6edf2;padding:13px 0;margin-top:10px}
+.task time{font-size:14px}.task .today{color:#935404}
+@media(max-width:1100px){.pipeline{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){.pipeline,.totals{grid-template-columns:100%}.totals div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.totals strong{font-size:22px}.crm .shortcuts a{padding:8px 10px}.crm .welcome h1{font-size:22px}}
